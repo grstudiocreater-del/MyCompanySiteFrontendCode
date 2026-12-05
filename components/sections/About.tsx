@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { principles } from "@/data/company";
 
 /**
@@ -73,46 +72,49 @@ export function DetailVisual({ className }: { className?: string }) {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 py-24 sm:py-32 bg-[#0c0c10] border-t border-white/10">
-      <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <Reveal className="order-2 lg:order-1">
-          <DetailVisual className="mx-auto max-w-[540px]" />
-        </Reveal>
-
-        <div className="order-1 lg:order-2">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 border-t border-white/[0.08] bg-[#0c0c10] py-20 sm:py-28">
+      <Container className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
           <Reveal>
-            <SectionHeading
+            <h2
               id="about-title"
-              eyebrow="About"
-              title={
-                <>
-                  Built With Curiosity. <span className="text-accent">Designed With Care.</span>
-                </>
-              }
-              description="We focus on products that are useful. That means caring about small details, keeping experiences simple and improving things after launch."
-            />
+              className="font-display text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]"
+            >
+              Built with curiosity. Designed with care.
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-300 sm:text-lg">
+              GR Studio Creator is an independent software and digital product studio led by Founder &amp; Lead Engineer
+              Govind Rajput. We ship our own Google Play applications alongside production mobile and web systems for
+              clients.
+            </p>
           </Reveal>
 
-          <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {principles.map((principle, index) => (
-              <Reveal as="li" key={principle.title} delay={index * 70} className="flex gap-3.5">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
-                  <Icon name="check" size={14} strokeWidth={2.4} />
-                </span>
-                <div>
-                  <h3 className="font-medium text-ink">{principle.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-muted">{principle.description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal className="mt-10">
+          <Reveal delay={80} className="mt-8">
             <Button href="/about" variant="secondary" arrow>
-              More about us
+              More about the studio
             </Button>
           </Reveal>
         </div>
+
+        {/* Hairline-divided typographic grid */}
+        <ul className="grid border-t border-white/[0.08] sm:grid-cols-2 sm:border-l">
+          {principles.map((principle, index) => (
+            <Reveal
+              as="li"
+              key={principle.title}
+              delay={index * 60}
+              className="border-b border-white/[0.08] py-6 sm:border-r sm:p-7"
+            >
+              <div className="flex items-center gap-3">
+                <span className="grid size-7 shrink-0 place-items-center rounded-md bg-indigo-500/15 text-indigo-400">
+                  <Icon name="check" size={14} strokeWidth={2.4} />
+                </span>
+                <h3 className="font-display text-lg font-semibold text-white">{principle.title}</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">{principle.description}</p>
+            </Reveal>
+          ))}
+        </ul>
       </Container>
     </section>
   );

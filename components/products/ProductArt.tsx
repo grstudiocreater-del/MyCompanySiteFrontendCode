@@ -125,7 +125,7 @@ function PlannerArt() {
               <span
                 className={cn(
                   "ml-auto grid size-[4.6cqw] place-items-center rounded-full text-[2cqw] font-semibold",
-                  task.done ? "bg-accent-soft text-accent-deep" : "bg-ink text-white",
+                  task.done ? "bg-accent-soft text-accent-deep" : "bg-accent text-white",
                 )}
               >
                 {task.who}

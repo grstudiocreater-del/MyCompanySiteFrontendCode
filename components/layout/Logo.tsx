@@ -7,7 +7,7 @@ function LogoMark({ className }: { className?: string }) {
   return (
     <span className={cn("relative block size-9 shrink-0", className)} aria-hidden>
       <Image
-        src="/images/gr-logo.png"
+        src="/images/gr-logo.webp"
         alt=""
         width={40}
         height={40}

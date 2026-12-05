@@ -47,14 +47,16 @@ export function ProductCard({ product, layout = "default", headingLevel: Heading
             wide && "lg:aspect-auto lg:h-full lg:min-h-[420px]",
           )}
         />
-        <Tag variant="glass" className="absolute top-4 left-4 z-2">{product.category}</Tag>
+        <Tag variant="solid" className="absolute top-4 left-4 z-2 border-white/15 bg-[#09090b]/85 text-zinc-200 backdrop-blur-md">
+          {product.category}
+        </Tag>
         {product.status === "production" ? (
-          <span className="absolute top-4 right-4 z-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300 shadow-md backdrop-blur-md">
+          <span className="absolute top-4 right-4 z-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300 shadow-md backdrop-blur-md">
             <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
             Play Store Live
           </span>
         ) : (
-          <span className="absolute top-4 right-4 z-2 inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-amber-300 shadow-md backdrop-blur-md">
+          <span className="absolute top-4 right-4 z-2 inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] font-semibold text-amber-300 shadow-md backdrop-blur-md">
             <span className="size-1.5 rounded-full bg-amber-400" />
             Closed Testing
           </span>

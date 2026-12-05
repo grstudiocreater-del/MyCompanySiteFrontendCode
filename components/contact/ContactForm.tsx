@@ -155,7 +155,7 @@ export function ContactForm() {
             className: cn(
               inputClass,
               error
-                ? "border-red-700/60 focus:border-red-700 focus:ring-red-700/10"
+                ? "border-red-400/70 focus:border-red-400 focus:ring-red-400/20"
                 : "border-line focus:border-accent focus:ring-accent/12",
             ),
           };
@@ -171,8 +171,8 @@ export function ContactForm() {
                 <input {...shared} type={field.type ?? "text"} autoComplete={field.autoComplete} />
               )}
               {error && (
-                <p id={errorId} className="mt-2 flex items-center gap-1.5 text-sm text-red-800">
-                  <span aria-hidden className="grid size-4 place-items-center rounded-full bg-red-800 text-[10px] font-bold text-white">
+                <p id={errorId} className="mt-2 flex items-center gap-1.5 text-sm text-red-400">
+                  <span aria-hidden className="grid size-4 place-items-center rounded-full bg-red-500 text-[10px] font-bold text-white">
                     !
                   </span>
                   {error}
@@ -191,8 +191,8 @@ export function ContactForm() {
 
       <div aria-live="polite" className="empty:hidden">
         {status === "error" && message && (
-          <div role="alert" className="mt-6 flex gap-3 rounded-2xl border border-red-800/20 bg-red-50 p-4 text-sm leading-relaxed text-red-900">
-            <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-red-800 text-[11px] font-bold text-white">
+          <div role="alert" className="mt-6 flex gap-3 rounded-2xl border border-red-500/30 bg-red-950/50 p-4 text-sm leading-relaxed text-red-200">
+            <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-red-500 text-[11px] font-bold text-white">
               !
             </span>
             <p>{message}</p>

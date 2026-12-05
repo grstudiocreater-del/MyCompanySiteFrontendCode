@@ -25,8 +25,8 @@
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.16);
   --color-ink: #f4f4f5;
-  --color-ink-soft: #a1a1aa;
-  --color-muted: #71717a;
+  --color-ink-soft: #b4b4bd;
+  --color-muted: #9ca3af;
   --color-accent: #3b3bf5;
   --color-accent-deep: #6366f1;
   --color-accent-soft: rgba(59, 59, 245, 0.18);
@@ -59,30 +59,35 @@
 }
 
 @layer base {
-  /* Universal Invisible Scrollbar across all elements & browsers */
+  /* Subtle dark-themed scrollbar */
   * {
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
   }
 
   *::-webkit-scrollbar {
-    display: none !important;
-    width: 0px !important;
-    height: 0px !important;
-    background: transparent !important;
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
   }
 
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
     background: #09090b;
     color: #f4f4f5;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
   }
 
   body {
@@ -90,32 +95,10 @@
     color: #f4f4f5;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-  }
-
-  /* Allow text selection and cursor movement only in forms and editable fields */
-  input,
-  textarea,
-  [contenteditable="true"] {
-    -webkit-user-select: text !important;
-    -moz-user-select: text !important;
-    -ms-user-select: text !important;
-    user-select: text !important;
   }
 
   ::selection {
-    background: transparent;
-    color: inherit;
-  }
-
-  input::selection,
-  textarea::selection {
-    background: rgba(59, 59, 245, 0.4);
+    background: rgba(59, 59, 245, 0.35);
     color: #ffffff;
   }
 
@@ -222,9 +205,10 @@ dialog.mobile-menu[open] .menu-item {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 150ms !important;
     transition-delay: 0ms !important;
     animation-delay: 0ms !important;
   }
@@ -298,7 +282,6 @@ html:has(dialog.mobile-menu[open]) {
   border-radius: 9999px;
   pointer-events: none;
   animation: orb-drift 18s ease-in-out infinite alternate;
-  will-change: transform;
 }
 @keyframes orb-drift {
   from {

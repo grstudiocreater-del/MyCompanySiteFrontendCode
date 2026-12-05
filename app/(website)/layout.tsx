@@ -8,7 +8,7 @@ export default function WebsiteLayout({ children }: LayoutProps<"/">) {
     <>
       <a
         href="#main"
-        className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-sm text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-[60] rounded-full bg-accent px-4 py-2 text-sm font-medium text-white shadow-lg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus-visible:outline-white"
       >
         Skip to content
       </a>

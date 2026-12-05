@@ -26,20 +26,20 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        "border-b border-white/10 bg-[#09090b]/90 backdrop-blur-2xl",
+        "sticky top-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-300",
+        "border-b bg-[#09090b]/85 backdrop-blur-xl",
         scrolled
-          ? "shadow-[0_12px_36px_rgba(0,0,0,0.8)] border-white/15 bg-[#09090b]/95"
-          : "shadow-sm",
+          ? "border-white/[0.12] bg-[#09090b]/95 shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+          : "border-white/[0.06]",
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-6">
         {/* Left: Brand Logo */}
         <Logo />
 
-        {/* Center: High-Tech Segmented Tab Bar */}
-        <nav aria-label="Main Navigation" className="hidden md:block">
-          <ul className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 shadow-inner backdrop-blur-md">
+        {/* Center: Editorial Navigation */}
+        <nav aria-label="Main Navigation" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
             {mainNav.map((item) => {
               const active = isActivePath(pathname, item.href);
               return (
@@ -48,17 +48,17 @@ export function Header() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative block rounded-full px-4 py-1.5 text-[14px] font-medium transition-all duration-200",
+                      "relative block rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-200",
                       active
-                        ? "bg-white/15 text-white shadow-sm ring-1 ring-white/20"
-                        : "text-zinc-400 hover:text-white hover:bg-white/5",
+                        ? "bg-white/[0.08] text-white"
+                        : "text-zinc-400 hover:bg-white/[0.04] hover:text-white",
                     )}
                   >
                     {item.label}
                     {active && (
                       <span
                         aria-hidden
-                        className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400"
+                        className="absolute bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-indigo-400"
                       />
                     )}
                   </Link>
@@ -71,7 +71,7 @@ export function Header() {
         {/* Right: Action CTA & Mobile Menu */}
         <div className="flex items-center gap-3">
           <div className="hidden sm:block">
-            <Button href={primaryCta.href} size="sm" arrow className="shadow-lg shadow-blue-600/30">
+            <Button href={primaryCta.href} size="sm" arrow>
               {primaryCta.label}
             </Button>
           </div>

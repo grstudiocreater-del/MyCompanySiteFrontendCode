@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { brand, defaultTitle } from "@/lib/brand";
 import { OG_IMAGE } from "@/lib/metadata";
-import { InspectLock } from "@/components/layout/InspectLock";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -65,8 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#09090b] text-[#f4f4f5] select-none">
-        <InspectLock />
+      <body className="min-h-full flex flex-col bg-[#09090b] text-[#f4f4f5]">
         {children}
       </body>
     </html>

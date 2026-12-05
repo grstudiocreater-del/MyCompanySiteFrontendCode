@@ -54,6 +54,7 @@ export function WhatsAppChatbot() {
   ]);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,6 +77,22 @@ export function WhatsAppChatbot() {
       inputRef.current?.focus();
     }
   }, [isOpen, messages.length]);
+
+  const closeChat = () => {
+    setIsOpen(false);
+    requestAnimationFrame(() => launcherRef.current?.focus());
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeChat();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   const dismissPrompt = () => {
     setShowPrompt(false);
@@ -149,7 +166,7 @@ export function WhatsAppChatbot() {
       {isOpen && (
         <section
           aria-label="WhatsApp Chat Assistant"
-          className="flex w-[calc(100vw-2rem)] max-w-[370px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#121217]/95 shadow-2xl shadow-black/60 backdrop-blur-xl animate-rise"
+          className="flex w-[calc(100vw-2rem)] max-w-[370px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#121217]/95 shadow-2xl shadow-black/60 backdrop-blur-lg animate-rise"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-[#181822] to-[#141824] px-4 py-3.5">
@@ -165,9 +182,9 @@ export function WhatsAppChatbot() {
             </div>
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={closeChat}
               aria-label="Close chat"
-              className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+              className="grid size-10 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
             >
               <Icon name="close" size={18} />
             </button>
@@ -189,7 +206,7 @@ export function WhatsAppChatbot() {
             ))}
 
             {/* Quick topic chips */}
-            <div className="mt-1 flex flex-wrap gap-1.5">
+            <div className="mt-1 flex flex-wrap gap-2">
               {QUICK_TOPICS.map((topic) => {
                 const active = selectedTopic === topic;
                 return (
@@ -197,7 +214,7 @@ export function WhatsAppChatbot() {
                     key={topic}
                     type="button"
                     onClick={() => handleTopicSelect(topic)}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all ${
+                    className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
                       active
                         ? "border-indigo-400 bg-indigo-500/20 text-indigo-200"
                         : "border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25 hover:bg-white/[0.08]"
@@ -234,7 +251,7 @@ export function WhatsAppChatbot() {
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name (optional)"
               aria-label="Your name"
-              className="mb-2 w-full rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-xs text-white placeholder-zinc-500 outline-none transition-colors focus:border-indigo-500 select-text"
+              className="mb-2 w-full rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-xs text-white placeholder-zinc-500 transition-colors focus:border-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 select-text"
             />
             <div className="flex items-end gap-2">
               <textarea
@@ -255,7 +272,7 @@ export function WhatsAppChatbot() {
                 placeholder="Write what you want..."
                 aria-label="Your message"
                 required
-                className="min-h-[42px] flex-1 resize-none rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-[13px] text-white placeholder-zinc-500 outline-none transition-colors focus:border-indigo-500 select-text"
+                className="min-h-[42px] flex-1 resize-none rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-[13px] text-white placeholder-zinc-500 transition-colors focus:border-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 select-text"
               />
               <button
                 type="submit"
@@ -271,9 +288,9 @@ export function WhatsAppChatbot() {
         </section>
       )}
 
-      {/* Auto-greeting bubble */}
+      {/* Auto-greeting bubble (desktop/tablet only to avoid overlapping mobile hero copy) */}
       {!isOpen && showPrompt && (
-        <div className="flex max-w-[260px] items-start gap-2 rounded-2xl border border-white/15 bg-[#121217]/95 px-3.5 py-2.5 shadow-xl shadow-black/50 backdrop-blur-xl animate-rise">
+        <div className="hidden max-w-[260px] items-start gap-2 rounded-2xl border border-white/15 bg-[#121217]/95 px-3.5 py-2.5 shadow-xl shadow-black/50 backdrop-blur-xl animate-rise sm:flex">
           <button
             type="button"
             onClick={openChat}
@@ -288,7 +305,7 @@ export function WhatsAppChatbot() {
             type="button"
             onClick={dismissPrompt}
             aria-label="Dismiss greeting"
-            className="mt-0.5 shrink-0 rounded-md p-0.5 text-zinc-500 hover:bg-white/10 hover:text-zinc-200"
+            className="grid size-11 shrink-0 place-items-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-zinc-200"
           >
             <Icon name="close" size={14} />
           </button>
@@ -297,8 +314,9 @@ export function WhatsAppChatbot() {
 
       {/* Floating Launcher Button */}
       <button
+        ref={launcherRef}
         type="button"
-        onClick={() => (isOpen ? setIsOpen(false) : openChat())}
+        onClick={() => (isOpen ? closeChat() : openChat())}
         aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
         aria-expanded={isOpen}
         className={`group relative flex size-14 items-center justify-center rounded-full ring-1 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95 ${

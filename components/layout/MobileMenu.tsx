@@ -27,7 +27,7 @@ export function MobileMenu() {
   }, [pathname]);
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
+    const query = window.matchMedia("(min-width: 1024px)");
     const onChange = () => query.matches && dialogRef.current?.close();
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
@@ -44,7 +44,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls={menuId}
         aria-haspopup="dialog"
-        className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-white/40 hover:bg-white/10 md:hidden"
+        className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-white/40 hover:bg-white/10 lg:hidden"
       >
         <Icon name="menu" size={18} />
         <span className="sr-only">Open menu</span>
@@ -63,7 +63,7 @@ export function MobileMenu() {
             <button
               type="button"
               onClick={close}
-              className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-white/40"
+              className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-white/40"
             >
               <Icon name="close" size={18} />
               <span className="sr-only">Close menu</span>

@@ -37,6 +37,9 @@ export const brand = {
 
   email: "grstudiocreater@gmail.com",
 
+  /** WhatsApp number in international format (no '+' or spaces) for wa.me links. */
+  whatsappNumber: "916283741105",
+
   /** Production URL. Dynamically resolves NEXT_PUBLIC_SITE_URL. */
   get website() {
     return resolveWebsiteUrl();

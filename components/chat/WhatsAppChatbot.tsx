@@ -25,14 +25,10 @@ function WhatsAppIcon({ size = 20 }: { size?: number }) {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
     </svg>
   );
 }
@@ -231,6 +227,8 @@ export function WhatsAppChatbot() {
           {/* Input Form */}
           <form onSubmit={handleSend} className="border-t border-white/10 bg-[#0e0e13] p-3">
             <input
+              id="whatsapp-chat-name"
+              name="name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -240,6 +238,8 @@ export function WhatsAppChatbot() {
             />
             <div className="flex items-end gap-2">
               <textarea
+                id="whatsapp-chat-message"
+                name="message"
                 ref={inputRef}
                 rows={2}
                 value={message}
@@ -301,12 +301,16 @@ export function WhatsAppChatbot() {
         onClick={() => (isOpen ? setIsOpen(false) : openChat())}
         aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
         aria-expanded={isOpen}
-        className="group relative flex size-14 items-center justify-center rounded-full bg-emerald-500 text-zinc-950 shadow-lg shadow-emerald-500/25 transition-all duration-200 hover:scale-105 hover:bg-emerald-400 active:scale-95"
+        className={`group relative flex size-14 items-center justify-center rounded-full ring-1 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95 ${
+          isOpen
+            ? "bg-[#1a1a24] text-zinc-200 ring-white/20 shadow-xl shadow-black/60 hover:bg-[#242432] hover:text-white"
+            : "bg-gradient-to-br from-[#25D366] via-[#20BD5A] to-[#128C7E] text-white ring-white/25 shadow-[0_10px_30px_-5px_rgba(37,211,102,0.55)] hover:shadow-[0_14px_34px_-4px_rgba(37,211,102,0.75)]"
+        }`}
       >
-        {isOpen ? <Icon name="close" size={22} /> : <WhatsAppIcon size={24} />}
+        {isOpen ? <Icon name="close" size={22} /> : <WhatsAppIcon size={27} />}
         {!isOpen && (
           <span className="absolute -top-0.5 -right-0.5 flex size-3.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
             <span className="relative inline-flex size-3.5 rounded-full bg-emerald-300 ring-2 ring-[#09090b]" />
           </span>
         )}

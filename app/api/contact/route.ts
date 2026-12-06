@@ -44,7 +44,10 @@ async function deliver(data: ContactInput): Promise<"sent" | "not-configured"> {
         text: `Name: ${data.name}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.message}`,
       }),
     });
-    if (!response.ok) throw new Error(`Email provider responded with ${response.status}`);
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => "");
+      throw new Error(`Email provider responded with ${response.status}: ${errorText}`);
+    }
     return "sent";
   }
 
@@ -54,7 +57,10 @@ async function deliver(data: ContactInput): Promise<"sent" | "not-configured"> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...data, source: brand.website, receivedAt: new Date().toISOString() }),
     });
-    if (!response.ok) throw new Error(`Webhook responded with ${response.status}`);
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => "");
+      throw new Error(`Webhook responded with ${response.status}: ${errorText}`);
+    }
     return "sent";
   }
 

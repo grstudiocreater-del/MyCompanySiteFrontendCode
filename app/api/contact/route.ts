@@ -76,7 +76,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: real visitors never see or fill this field.
-  if (body && typeof body === "object" && "company" in body && (body as { company?: unknown }).company) {
+  if (body && typeof body === "object" && "_hp" in body && (body as { _hp?: unknown })._hp) {
     return json({ ok: true }, 200);
   }
 

@@ -72,7 +72,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, company: formData.get("company") ?? "" }),
+        body: JSON.stringify({ ...data, _hp: formData.get("_hp") ?? "" }),
       });
       const result = (await response.json().catch(() => null)) as
         | { ok: boolean; message?: string; errors?: ContactErrors }
@@ -202,8 +202,8 @@ export function ContactForm() {
 
         {/* Honeypot — hidden from people and assistive tech */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label htmlFor="contact-company">Company</label>
-          <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor="contact-hp">Leave this field empty</label>
+          <input id="contact-hp" name="_hp" type="text" tabIndex={-1} autoComplete="new-password" />
         </div>
       </div>
 

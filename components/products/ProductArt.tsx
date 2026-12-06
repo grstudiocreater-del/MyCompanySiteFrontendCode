@@ -235,19 +235,19 @@ export function ProductVisual({
   const bannerImg = assetExists(banner) ? banner : null;
 
   return (
-    <div className={cn("@container relative overflow-hidden bg-[#0d0d12] border-b border-white/10", className)}>
+    <div className={cn("@container relative overflow-hidden bg-[#080A0F] border-b border-[#E8EAF0]/10", className)}>
       {/* Ambient background grid and glow */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.08)_1px,transparent_0)] bg-size-[20px_20px] opacity-40"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(232,234,240,0.08)_1px,transparent_0)] bg-size-[20px_20px] opacity-35"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-40 rounded-full bg-blue-600/20 blur-2xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-44 rounded-full bg-[#555BFF]/20 blur-2xl"
       />
 
       {bannerImg ? (
-        <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#07070a]">
+        <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#080A0F]">
           <Image
             src={bannerImg}
             alt={alt}

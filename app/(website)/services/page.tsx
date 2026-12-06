@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Contact } from "@/components/sections/Contact";
+import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
 import { Process } from "@/components/sections/Process";
+import { ServiceDiagram } from "@/components/services/ServiceDiagram";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
@@ -20,50 +21,90 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Services"
-        title="What we can build together."
+        eyebrow="GR // Engineering Capabilities"
+        title="What We Can Build Together."
         description="From the first sketch to long after launch, we help make products that are useful, reliable and pleasant to use."
+        aside={
+          <div className="rounded-2xl border border-[#E8EAF0]/12 bg-[#171B26]/75 p-4 backdrop-blur-md">
+            <p className="font-mono text-[10px] tracking-wider text-[#65D9E8] uppercase">Core Disciplines</p>
+            <p className="mt-1 font-display text-2xl font-bold text-white">
+              {String(services.length).padStart(2, "0")} End-to-End Services
+            </p>
+          </div>
+        }
       >
-        <Button href="/contact" arrow>
-          Start a conversation
-        </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            href="/contact"
+            arrow
+            className="sheen bg-[#555BFF] bg-none shadow-[0_0_24px_rgba(85,91,255,0.4)] hover:bg-[#6469ff]"
+          >
+            Start a conversation
+          </Button>
+          <div className="flex flex-wrap gap-1.5">
+            {services.map((service) => (
+              <a
+                key={service.id}
+                href={`#${service.id}`}
+                className="inline-flex min-h-9 items-center rounded-full border border-[#E8EAF0]/12 bg-[#171B26]/70 px-3 py-1 font-mono text-[11px] text-[#E8EAF0]/75 transition-colors hover:border-[#65D9E8]/50 hover:text-[#65D9E8]"
+              >
+                {service.number}
+              </a>
+            ))}
+          </div>
+        </div>
       </PageHeader>
 
-      <section aria-label="All services" className="pt-10 sm:pt-14 pb-16 sm:pb-24">
+      <section aria-label="All services" className="bg-[#080A0F] py-16 sm:py-24">
         <Container>
-          <ul className="border-t border-line">
-            {services.map((service) => (
-              <Reveal
-                as="li"
-                key={service.id}
-                className="border-b border-line"
-              >
+          <ul className="space-y-6">
+            {services.map((service, index) => (
+              <Reveal as="li" key={service.id} delay={(index % 2) * 70}>
                 <article
                   id={service.id}
-                  className="group grid scroll-mt-24 gap-6 py-10 sm:py-12 lg:grid-cols-[80px_1fr_1.1fr] lg:gap-10"
+                  className="group scroll-mt-24 rounded-[28px] border border-[#E8EAF0]/12 bg-[#171B26]/80 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.4)] backdrop-blur-md transition-[border-color,background-color] duration-300 hover:border-[#555BFF]/50 hover:bg-[#171B26] sm:p-8 lg:p-10"
                 >
-                  <span className="font-mono text-sm text-muted transition-[color,transform,translate,scale,rotate] duration-300 ease-soft group-hover:translate-x-1 group-hover:text-accent">
-                    {service.number}
-                  </span>
-                  <div>
-                    <span className="grid size-12 place-items-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-blue-400 transition-[background-color,color,transform,translate,scale,rotate] duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-lg group-hover:shadow-blue-500/30">
-                      <Icon name={service.icon} size={22} />
-                    </span>
-                    <h2 className="mt-5 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">{service.title}</h2>
-                    <p className="mt-3 max-w-md text-lg leading-relaxed text-muted">{service.description}</p>
-                  </div>
-                  <div className="lg:pt-2">
-                    <h3 className="font-mono text-xs tracking-[0.14em] text-muted uppercase">What&apos;s included</h3>
-                    <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                      {(service.included ?? []).map((item) => (
-                        <li key={item} className="flex items-start gap-3 text-ink-soft">
-                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
-                            <Icon name="check" size={12} strokeWidth={2.6} />
-                          </span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr_0.9fr] lg:gap-10">
+                    {/* Left: Identity & Description */}
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <span className="grid size-11 place-items-center rounded-2xl border border-[#555BFF]/35 bg-[#555BFF]/15 text-[#65D9E8] transition-colors duration-300 group-hover:border-[#65D9E8]/60 group-hover:bg-[#555BFF] group-hover:text-white">
+                          <Icon name={service.icon} size={20} />
+                        </span>
+                        <span className="font-mono text-xs tracking-wider text-[#65D9E8] uppercase">
+                          Service // {service.number}
+                        </span>
+                      </div>
+
+                      <h2 className="mt-5 font-display text-2xl font-bold tracking-[-0.03em] text-[#E8EAF0] sm:text-3xl">
+                        {service.title}
+                      </h2>
+                      <p className="mt-3 text-base leading-relaxed text-[#E8EAF0]/75 sm:text-[17px]">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    {/* Middle: Included Deliverables */}
+                    <div className="rounded-2xl border border-[#E8EAF0]/10 bg-[#080A0F]/65 p-5 sm:p-6">
+                      <h3 className="font-mono text-[11px] tracking-[0.16em] text-[#A477FF] uppercase">
+                        What&apos;s Included
+                      </h3>
+                      <ul className="mt-4 space-y-2.5">
+                        {(service.included ?? []).map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#E8EAF0]/85">
+                            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#555BFF]/20 text-[#65D9E8]">
+                              <Icon name="check" size={11} strokeWidth={2.6} />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Right: Animated Technical Diagram */}
+                    <div className="overflow-hidden rounded-2xl border border-[#E8EAF0]/10 bg-[#080A0F]/80 p-2">
+                      <ServiceDiagram serviceId={service.id} />
+                    </div>
                   </div>
                 </article>
               </Reveal>
@@ -73,7 +114,12 @@ export default function ServicesPage() {
       </section>
 
       <Process />
-      <Contact />
+
+      <InnerClosingCta
+        eyebrow="GR // Start Building"
+        title="READY TO ENGINEER YOUR NEXT PRODUCT?"
+        description="Tell us about your mobile app, web platform, or backend API requirements."
+      />
     </>
   );
 }

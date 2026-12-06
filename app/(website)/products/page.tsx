@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProductCard } from "@/components/products/ProductCard";
-import { Contact } from "@/components/sections/Contact";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
+import { ProductsShowcase } from "@/components/products/ProductsShowcase";
+import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
 import { products } from "@/data/products";
 import { createMetadata } from "@/lib/metadata";
 
@@ -15,45 +13,46 @@ export const metadata: Metadata = createMetadata({
 
 export default function ProductsPage() {
   const categories = Array.from(new Set(products.map((product) => product.category)));
-  const [featured, ...rest] = products;
+  const liveCount = products.filter((p) => p.status === "production").length;
+  const betaCount = products.filter((p) => p.status === "closed-testing").length;
 
   return (
     <>
       <PageHeader
-        eyebrow="Play Store & Mobile Portfolio"
-        title="Our Applications & Projects."
-        description="Explore our live releases and early access beta applications on Google Play. Request testing access to preview new features before public release."
-      >
-        <ul aria-label="Product categories" className="flex flex-wrap gap-2">
-          {categories.map((category) => (
-            <li
-              key={category}
-              className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs tracking-wider text-zinc-300 uppercase"
-            >
-              {category}
-            </li>
-          ))}
-        </ul>
-      </PageHeader>
+        eyebrow="GR // Proprietary Software"
+        title="Digital Products Built to Ship."
+        description="Explore our live releases and early access beta applications on Google Play. Every product below is conceptualized, engineered, and maintained by GR Studio Creator."
+        aside={
+          <div className="grid grid-cols-3 gap-3 rounded-2xl border border-[#E8EAF0]/12 bg-[#171B26]/75 p-4 backdrop-blur-md">
+            <div>
+              <p className="font-mono text-[10px] tracking-wider text-[#E8EAF0]/55 uppercase">Total Apps</p>
+              <p className="mt-1 font-display text-2xl font-bold text-[#E8EAF0]">
+                {String(products.length).padStart(2, "0")}
+              </p>
+            </div>
+            <div className="border-l border-[#E8EAF0]/10 pl-3">
+              <p className="font-mono text-[10px] tracking-wider text-[#65D9E8] uppercase">Live</p>
+              <p className="mt-1 font-display text-2xl font-bold text-white">
+                {String(liveCount).padStart(2, "0")}
+              </p>
+            </div>
+            <div className="border-l border-[#E8EAF0]/10 pl-3">
+              <p className="font-mono text-[10px] tracking-wider text-[#A477FF] uppercase">Beta</p>
+              <p className="mt-1 font-display text-2xl font-bold text-white">
+                {String(betaCount).padStart(2, "0")}
+              </p>
+            </div>
+          </div>
+        }
+      />
 
-      <section aria-label="All products" className="pt-12 sm:pt-16 pb-24 sm:pb-32">
-        <Container>
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {featured && (
-              <Reveal as="li" className="md:col-span-2 lg:col-span-3">
-                <ProductCard product={featured} layout="wide" headingLevel="h2" eager />
-              </Reveal>
-            )}
-            {rest.map((product, index) => (
-              <Reveal as="li" key={product.slug} delay={(index % 3) * 80}>
-                <ProductCard product={product} headingLevel="h2" />
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <ProductsShowcase products={products} categories={categories} />
 
-      <Contact title="Something you'd like to see?" description="Tell us about an idea, a problem or a product you wish existed." />
+      <InnerClosingCta
+        eyebrow="GR // Custom Product Engineering"
+        title="SOMETHING YOU'D LIKE TO SEE BUILT?"
+        description="Tell us about an idea, a workflow problem, or a mobile product you wish existed."
+      />
     </>
   );
 }

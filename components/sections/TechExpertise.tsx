@@ -1,10 +1,12 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
-const stackGroups = [
+const stackLayers = [
   {
-    label: "Mobile & Native Android",
-    description: "Declarative native Android and cross-platform mobile apps engineered for smooth performance.",
+    code: "L1",
+    domain: "Mobile & Native Android",
+    summary: "Declarative native Android and cross-platform mobile apps engineered for smooth performance.",
+    accent: "text-cyan-300",
     items: [
       "Kotlin",
       "Jetpack Compose",
@@ -17,8 +19,10 @@ const stackGroups = [
     ],
   },
   {
-    label: "Web & Cloud Platforms",
-    description: "Fast, accessible web applications and maintainable backend APIs deployed at the edge.",
+    code: "L2",
+    domain: "Web & Cloud Platforms",
+    summary: "Fast, accessible web applications and maintainable backend APIs deployed at the edge.",
+    accent: "text-indigo-300",
     items: [
       "Next.js",
       "React",
@@ -31,8 +35,10 @@ const stackGroups = [
     ],
   },
   {
-    label: "Real-Time & On-Device AI",
-    description: "Low-latency dispatch, live telemetry, media streaming, and private offline neural models.",
+    code: "L3",
+    domain: "Real-Time & On-Device AI",
+    summary: "Low-latency dispatch, live telemetry, media streaming, and private offline neural models.",
+    accent: "text-[#fb923c]",
     items: [
       "Socket.IO",
       "WebRTC",
@@ -49,36 +55,44 @@ export function TechExpertise() {
     <section
       id="expertise"
       aria-labelledby="expertise-title"
-      className="scroll-mt-20 border-t border-white/[0.08] bg-[#0c0c10] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-white/[0.08] bg-[#070913] py-20 sm:py-28"
     >
       <Container>
         <Reveal className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#fb923c] uppercase">
+            03 — Technical Architecture
+          </p>
           <h2
             id="expertise-title"
-            className="font-display text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]"
+            className="mt-3 font-display text-3xl leading-[1.06] font-bold tracking-[-0.035em] text-white sm:text-5xl"
           >
-            Technology Expertise
+            Stack Proven in Production
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
-            Every technology below is backed by shipped Google Play releases or production client systems.
+            Every technology below is actively deployed across our Google Play releases and client engineering systems.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
-          {stackGroups.map((group, index) => (
+        {/* Horizontal architectural stack layers */}
+        <div className="mt-14 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {stackLayers.map((layer, index) => (
             <Reveal
-              key={group.label}
-              delay={index * 60}
-              className="flex flex-col border-t border-indigo-400/40 pt-6"
+              key={layer.code}
+              delay={index * 70}
+              className="grid gap-6 py-8 lg:grid-cols-[5rem_1.1fr_1.4fr] lg:items-center lg:gap-10 lg:py-10"
             >
-              <h3 className="font-display text-xl font-semibold text-white">{group.label}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">{group.description}</p>
+              <span className={`font-mono text-sm font-bold ${layer.accent}`}>{layer.code}</span>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {group.items.map((tech) => (
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white">{layer.domain}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{layer.summary}</p>
+              </div>
+
+              <ul className="flex flex-wrap gap-x-2.5 gap-y-2.5">
+                {layer.items.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200"
+                    className="rounded-lg border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.06]"
                   >
                     {tech}
                   </li>

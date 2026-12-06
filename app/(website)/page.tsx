@@ -1,29 +1,80 @@
 import type { Metadata } from "next";
-import { About } from "@/components/sections/About";
-import { Hero } from "@/components/sections/Hero";
-import { HomeContactCta } from "@/components/sections/HomeContactCta";
-import { HomePortfolio } from "@/components/sections/HomePortfolio";
-import { Products } from "@/components/sections/Products";
-import { Services } from "@/components/sections/Services";
-import { TechExpertise } from "@/components/sections/TechExpertise";
-import { defaultTitle } from "@/lib/brand";
+import { BeyondHero } from "@/components/sections/home/BeyondHero";
+import { ClientCollaborations } from "@/components/sections/home/ClientCollaborations";
+import { ClosingCta } from "@/components/sections/home/ClosingCta";
+import { DigitalWorlds } from "@/components/sections/home/DigitalWorlds";
+import { EngineeringProcess } from "@/components/sections/home/EngineeringProcess";
+import { ScrollProgress } from "@/components/sections/home/ScrollProgress";
+import { StudioCursor } from "@/components/sections/home/StudioCursor";
+import { StudioStatement } from "@/components/sections/home/StudioStatement";
+import { WhatWeEngineer } from "@/components/sections/home/WhatWeEngineer";
+import { services } from "@/data/services";
+import { brand, defaultTitle } from "@/lib/brand";
 import { createMetadata } from "@/lib/metadata";
 
+const homeDescription =
+  "GR Studio Creator is a software development studio building native Android apps, mobile applications, web platforms, and custom backend APIs.";
+
 export const metadata: Metadata = {
-  ...createMetadata({ path: "/" }),
+  ...createMetadata({ path: "/", description: homeDescription }),
   title: { absolute: defaultTitle },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: brand.name,
+      url: brand.website,
+      email: brand.email,
+      description: homeDescription,
+      founder: {
+        "@type": "Person",
+        name: "Govind Rajput",
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: brand.name,
+      url: brand.website,
+      description: homeDescription,
+    },
+    {
+      "@type": "ItemList",
+      name: "Software Engineering Services",
+      itemListElement: services.map((service, index) => ({
+        "@type": "Service",
+        position: index + 1,
+        name: service.title,
+        description: service.description,
+        provider: {
+          "@type": "Organization",
+          name: brand.name,
+        },
+      })),
+    },
+  ],
 };
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <About />
-      <Services />
-      <TechExpertise />
-      <Products />
-      <HomePortfolio />
-      <HomeContactCta />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <ScrollProgress />
+      <StudioCursor />
+      <div className="overflow-x-clip">
+        <BeyondHero />
+        <StudioStatement />
+        <DigitalWorlds />
+        <WhatWeEngineer />
+        <ClientCollaborations />
+        <EngineeringProcess />
+        <ClosingCta />
+      </div>
     </>
   );
 }

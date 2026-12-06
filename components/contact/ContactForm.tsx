@@ -2,7 +2,6 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -31,7 +30,7 @@ const fields: Array<{
 ];
 
 const inputClass =
-  "w-full rounded-2xl border border-white/10 bg-[#161620] px-4 py-3.5 text-[16px] text-white placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-200 focus:border-blue-500 focus:bg-[#1a1a26] focus:outline-none focus:ring-4 focus:ring-blue-500/20";
+  "w-full rounded-2xl border border-[#E8EAF0]/12 bg-[#080A0F]/85 px-4 py-3.5 text-[16px] text-[#E8EAF0] placeholder:text-[#E8EAF0]/35 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#555BFF] focus:bg-[#080A0F] focus:outline-none focus:ring-4 focus:ring-[#555BFF]/20";
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -107,18 +106,28 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <Card role="status" radius="lg" className="flex min-h-[420px] flex-col items-start justify-center p-8 sm:p-12">
-        <span className="grid size-14 place-items-center rounded-full bg-accent text-white animate-settle">
+      <div
+        role="status"
+        className="flex min-h-[440px] flex-col items-start justify-center rounded-[28px] border border-[#65D9E8]/35 bg-[#171B26]/85 p-8 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-12"
+      >
+        <span className="grid size-14 place-items-center rounded-full bg-[#555BFF] text-white shadow-[0_0_28px_rgba(85,91,255,0.45)] animate-settle">
           <Icon name="check" size={26} strokeWidth={2.4} />
         </span>
-        <h2 className="mt-6 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">Message sent. Thank you!</h2>
-        <p className="mt-3 max-w-md leading-relaxed text-muted">
+        <p className="mt-6 font-mono text-xs tracking-[0.16em] text-[#65D9E8] uppercase">Transmission Confirmed</p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#E8EAF0]">
+          Message sent. Thank you!
+        </h2>
+        <p className="mt-3 max-w-md leading-relaxed text-[#E8EAF0]/75">
           We&apos;ve received your message. Any reply will go to the email address you provided.
         </p>
-        <Button variant="secondary" className="mt-8" onClick={() => setStatus("idle")}>
+        <Button
+          variant="secondary"
+          className="mt-8 border-[#E8EAF0]/20 bg-white/[0.04] text-[#E8EAF0] hover:border-[#65D9E8]/50 hover:bg-white/[0.09]"
+          onClick={() => setStatus("idle")}
+        >
           Send another message
         </Button>
-      </Card>
+      </div>
     );
   }
 
@@ -131,12 +140,23 @@ export function ContactForm() {
       noValidate
       aria-labelledby="contact-form-title"
       aria-busy={loading}
-      className="rounded-[32px] border border-line bg-paper p-6 sm:p-10"
+      className="relative overflow-hidden rounded-[28px] border border-[#E8EAF0]/12 bg-[#171B26]/85 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-10"
     >
-      <h2 id="contact-form-title" className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
-        Send us a message
-      </h2>
-      <p className="mt-1.5 text-sm text-muted">All fields are required.</p>
+      {/* Top prism hairline */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#555BFF]/60 to-transparent"
+      />
+
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p className="font-mono text-[11px] tracking-[0.16em] text-[#65D9E8] uppercase">Direct Inquiry</p>
+          <h2 id="contact-form-title" className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#E8EAF0]">
+            Send us a message
+          </h2>
+        </div>
+        <p className="font-mono text-xs text-[#E8EAF0]/50">All fields required</p>
+      </div>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {fields.map((field) => {
@@ -154,15 +174,13 @@ export function ContactForm() {
             "aria-describedby": error ? errorId : undefined,
             className: cn(
               inputClass,
-              error
-                ? "border-red-400/70 focus:border-red-400 focus:ring-red-400/20"
-                : "border-line focus:border-accent focus:ring-accent/12",
+              error && "border-red-400/70 focus:border-red-400 focus:ring-red-400/20",
             ),
           };
 
           return (
             <div key={field.name} className={cn(field.multiline || field.name === "subject" ? "sm:col-span-2" : undefined)}>
-              <label htmlFor={id} className="mb-2 block text-sm font-medium text-ink">
+              <label htmlFor={id} className="mb-2 block font-mono text-xs tracking-wider text-[#E8EAF0]/80 uppercase">
                 {field.label}
               </label>
               {field.multiline ? (
@@ -191,7 +209,7 @@ export function ContactForm() {
 
       <div aria-live="polite" className="empty:hidden">
         {status === "error" && message && (
-          <div role="alert" className="mt-6 flex gap-3 rounded-2xl border border-red-500/30 bg-red-950/50 p-4 text-sm leading-relaxed text-red-200">
+          <div role="alert" className="mt-6 flex gap-3 rounded-2xl border border-red-500/35 bg-red-950/50 p-4 text-sm leading-relaxed text-red-200">
             <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-red-500 text-[11px] font-bold text-white">
               !
             </span>
@@ -200,8 +218,14 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={loading} arrow={!loading} className="sm:min-w-44">
+      <div className="mt-8 flex flex-col gap-4 border-t border-[#E8EAF0]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={loading}
+          arrow={!loading}
+          className="sheen bg-[#555BFF] bg-none shadow-[0_0_24px_rgba(85,91,255,0.4)] hover:bg-[#6469ff] sm:min-w-44"
+        >
           {loading ? (
             <>
               <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -211,9 +235,12 @@ export function ContactForm() {
             "Send message"
           )}
         </Button>
-        <p className="text-sm text-muted">
+        <p className="text-sm text-[#E8EAF0]/60">
           Prefer email?{" "}
-          <a href={`mailto:${brand.email}`} className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:text-accent">
+          <a
+            href={`mailto:${brand.email}`}
+            className="font-medium text-[#E8EAF0] underline decoration-[#E8EAF0]/30 underline-offset-4 transition-colors hover:text-[#65D9E8]"
+          >
             {brand.email}
           </a>
         </p>

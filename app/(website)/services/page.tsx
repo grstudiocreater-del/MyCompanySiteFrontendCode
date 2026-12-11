@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { QuickCallbackForm } from "@/components/contact/QuickCallbackForm";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
 import { Process } from "@/components/sections/Process";
+import { EngagementPackages } from "@/components/services/EngagementPackages";
 import { ProjectEstimator } from "@/components/services/ProjectEstimator";
 import { ServiceDiagram } from "@/components/services/ServiceDiagram";
 import { Button } from "@/components/ui/Button";
@@ -118,6 +120,33 @@ export default function ServicesPage() {
               </Reveal>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      {/* Engagement Packages */}
+      <section aria-labelledby="packages-title" className="border-t border-[#E8EAF0]/10 bg-[#080A0F] py-20 sm:py-24">
+        <Container>
+          <Reveal className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#A477FF] uppercase">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#A477FF]" />
+              Engagement Models
+            </p>
+            <h2
+              id="packages-title"
+              className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#E8EAF0] sm:text-4xl"
+            >
+              Flexible ways to work together
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#E8EAF0]/70">
+              Start with a focused MVP sprint, commission a full product build, or keep senior engineering capacity on retainer.
+            </p>
+          </Reveal>
+          <Reveal className="mt-10">
+            <EngagementPackages />
+          </Reveal>
+          <Reveal className="mt-12">
+            <QuickCallbackForm source="Services Page" />
+          </Reveal>
         </Container>
       </section>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { QuickCallbackForm } from "@/components/contact/QuickCallbackForm";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ClientPortfolio } from "@/components/sections/ClientPortfolio";
@@ -101,6 +102,14 @@ export default function PortfolioPage() {
 
       {/* SECTION 2: FOUNDER CLIENT & EMPLOYEE WORK */}
       <ClientPortfolio />
+
+      <section aria-label="Request a callback" className="border-t border-[#E8EAF0]/10 bg-[#080A0F] py-16 sm:py-20">
+        <Container>
+          <Reveal>
+            <QuickCallbackForm source="Portfolio Page" />
+          </Reveal>
+        </Container>
+      </section>
 
       <InnerClosingCta
         eyebrow="GR // Collaborate or Hire"

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
@@ -159,15 +160,24 @@ export function ClientPortfolio() {
                   <span className="font-mono text-xs text-[#E8EAF0]/55">
                     Role: <span className="text-[#E8EAF0]/85">{project.role}</span>
                   </span>
-                  <a
-                    href={project.portfolioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-[#A477FF] transition-colors hover:text-[#65D9E8]"
-                  >
-                    <span>View in Portfolio</span>
-                    <Icon name="arrow-up-right" size={14} />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/contact?subject=${encodeURIComponent(`Similar Build Inquiry (${project.title})`)}&message=${encodeURIComponent(`Hi GR Studio Creator,\n\nI saw "${project.title}" (${project.subtitle}) in your portfolio and would like to build something similar using ${project.stack.slice(0, 3).join(", ")}.\n\nProject details:`)}`}
+                      className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-[#65D9E8] transition-colors hover:text-white"
+                    >
+                      <span>Build similar</span>
+                      <Icon name="arrow-right" size={14} />
+                    </Link>
+                    <a
+                      href={project.portfolioUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-[#A477FF] transition-colors hover:text-[#65D9E8]"
+                    >
+                      <span>View in Portfolio</span>
+                      <Icon name="arrow-up-right" size={14} />
+                    </a>
+                  </div>
                 </div>
               </article>
             </Reveal>

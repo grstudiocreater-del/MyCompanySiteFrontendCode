@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { QuickCallbackForm } from "@/components/contact/QuickCallbackForm";
 import { BeyondHero } from "@/components/sections/home/BeyondHero";
 import { ClientCollaborations } from "@/components/sections/home/ClientCollaborations";
 import { ClosingCta } from "@/components/sections/home/ClosingCta";
@@ -8,6 +9,7 @@ import { ScrollProgress } from "@/components/sections/home/ScrollProgress";
 import { StudioCursor } from "@/components/sections/home/StudioCursor";
 import { StudioStatement } from "@/components/sections/home/StudioStatement";
 import { WhatWeEngineer } from "@/components/sections/home/WhatWeEngineer";
+import { Container } from "@/components/ui/Container";
 import { services } from "@/data/services";
 import { brand, defaultTitle } from "@/lib/brand";
 import { createMetadata } from "@/lib/metadata";
@@ -73,6 +75,11 @@ export default function HomePage() {
         <WhatWeEngineer />
         <ClientCollaborations />
         <EngineeringProcess />
+        <section aria-label="Book a discovery call" className="border-t border-[#E8EAF0]/10 bg-[#080A0F] py-16 sm:py-20">
+          <Container>
+            <QuickCallbackForm source="Home Page" />
+          </Container>
+        </section>
         <ClosingCta />
       </div>
     </>

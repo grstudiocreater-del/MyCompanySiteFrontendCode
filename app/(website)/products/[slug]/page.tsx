@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BetaAccessForm } from "@/components/products/BetaAccessForm";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductVisual } from "@/components/products/ProductArt";
 import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
@@ -10,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { getProduct, products } from "@/data/products";
+import { changelogEntries } from "@/data/changelog";
 import { assetExists } from "@/lib/assets";
 import { createMetadata } from "@/lib/metadata";
 import { cn, pad } from "@/lib/utils";
@@ -46,6 +48,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const others = products.filter((item) => item.slug !== product.slug).slice(0, 3);
   const isLive = product.status === "production";
   const iconSrc = assetExists(product.icon) ? product.icon : null;
+  const changelog = changelogEntries.find((entry) => entry.productSlug === product.slug);
 
   return (
     <article className="bg-[#080A0F]">
@@ -279,6 +282,58 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 );
               })}
             </div>
+          </Container>
+        </section>
+      )}
+
+      {/* Closed Testing Beta Access Form */}
+      {!isLive && (
+        <section id="beta-access" aria-label="Join Closed Testing" className="scroll-mt-24 border-t border-[#E8EAF0]/10 bg-[#080A0F] py-16 sm:py-20">
+          <Container>
+            <Reveal>
+              <BetaAccessForm productName={product.name} packageId={product.packageId} />
+            </Reveal>
+          </Container>
+        </section>
+      )}
+
+      {/* Release Notes */}
+      {changelog && (
+        <section aria-label="Release notes" className="border-t border-[#E8EAF0]/10 bg-[#0B0E15] py-16 sm:py-20">
+          <Container>
+            <Reveal>
+              <div className="rounded-[28px] border border-[#E8EAF0]/12 bg-[#171B26]/80 p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-xs tracking-[0.16em] text-[#65D9E8] uppercase">
+                      Release Track // {changelog.version}
+                    </p>
+                    <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#E8EAF0]">
+                      {changelog.title}
+                    </h2>
+                  </div>
+                  <Link
+                    href="/updates"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#E8EAF0]/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs text-[#E8EAF0]/80 transition-colors hover:border-[#65D9E8]/50 hover:text-white"
+                  >
+                    <span>All Updates</span>
+                    <Icon name="arrow-right" size={14} />
+                  </Link>
+                </div>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#E8EAF0]/75">{changelog.summary}</p>
+                <ul className="mt-5 grid gap-2.5 sm:grid-cols-3">
+                  {changelog.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 rounded-2xl border border-[#E8EAF0]/10 bg-[#080A0F]/70 p-3.5 text-sm text-[#E8EAF0]/80"
+                    >
+                      <Icon name="check" size={14} strokeWidth={2.5} className="mt-0.5 shrink-0 text-[#65D9E8]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </Container>
         </section>
       )}

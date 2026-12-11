@@ -1,4 +1,5 @@
 import { WhatsAppChatbot } from "@/components/chat/WhatsAppChatbot";
+import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { RevealObserver } from "@/components/layout/RevealObserver";
@@ -17,6 +18,7 @@ export default function WebsiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer />
+      <CommandPalette />
       <WhatsAppChatbot />
       <RevealObserver />
     </>

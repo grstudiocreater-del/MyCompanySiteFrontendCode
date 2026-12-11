@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Container } from "@/components/ui/Container";
@@ -117,7 +118,9 @@ export default function ContactPage() {
             </div>
           </aside>
 
-          <ContactForm />
+          <Suspense fallback={<div className="min-h-[440px] rounded-[28px] border border-[#E8EAF0]/12 bg-[#171B26]/85 p-8" />}>
+            <ContactForm />
+          </Suspense>
         </Container>
       </section>
     </>

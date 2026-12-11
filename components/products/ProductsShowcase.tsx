@@ -13,13 +13,17 @@ type ProductsShowcaseProps = {
 
 export function ProductsShowcase({ products, categories }: ProductsShowcaseProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedStatus, setSelectedStatus] = useState<"all" | "production" | "closed-testing">("all");
 
   const filtered = useMemo(() => {
-    if (selectedCategory === "All") return products;
-    return products.filter((product) => product.category === selectedCategory);
-  }, [products, selectedCategory]);
+    return products.filter((product) => {
+      const catMatch = selectedCategory === "All" || product.category === selectedCategory;
+      const statusMatch = selectedStatus === "all" || product.status === selectedStatus;
+      return catMatch && statusMatch;
+    });
+  }, [products, selectedCategory, selectedStatus]);
 
-  const showFlagship = selectedCategory === "All" && filtered.length > 0;
+  const showFlagship = selectedCategory === "All" && selectedStatus === "all" && filtered.length > 0;
   const flagship = showFlagship ? filtered[0] : null;
   const gridItems = showFlagship ? filtered.slice(1) : filtered;
 
@@ -50,9 +54,36 @@ export function ProductsShowcase({ products, categories }: ProductsShowcaseProps
             })}
           </div>
 
-          <p className="font-mono text-xs tracking-wider text-[#E8EAF0]/55 uppercase">
-            Showing {String(filtered.length).padStart(2, "0")} of {String(products.length).padStart(2, "0")} Releases
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <div role="group" aria-label="Filter products by status" className="flex items-center gap-1 rounded-full border border-[#E8EAF0]/12 bg-[#171B26]/70 p-1">
+              {(
+                [
+                  { id: "all", label: "All Status" },
+                  { id: "production", label: "Live" },
+                  { id: "closed-testing", label: "Beta" },
+                ] as const
+              ).map((item) => {
+                const active = selectedStatus === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedStatus(item.id)}
+                    className={cn(
+                      "rounded-full px-3 py-1 font-mono text-[11px] uppercase transition-colors",
+                      active ? "bg-[#555BFF] text-white" : "text-[#E8EAF0]/65 hover:text-white",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="font-mono text-xs tracking-wider text-[#E8EAF0]/55 uppercase">
+              Showing {String(filtered.length).padStart(2, "0")} of {String(products.length).padStart(2, "0")} Releases
+            </p>
+          </div>
         </div>
 
         {/* Product Showcase Grid */}

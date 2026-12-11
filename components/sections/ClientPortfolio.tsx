@@ -1,10 +1,23 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { additionalEngineeringProjects, clientProjects } from "@/data/clientProjects";
-import { pad } from "@/lib/utils";
+import { cn, pad } from "@/lib/utils";
+
+const stackFilters = ["All", "React Native", "Native Android", "Real-Time / Maps"] as const;
 
 export function ClientPortfolio() {
+  const [filter, setFilter] = useState<(typeof stackFilters)[number]>("All");
+
+  const filteredProjects = useMemo(() => {
+    if (filter === "All") return clientProjects;
+    if (filter === "React Native") return clientProjects.filter((p) => p.stack.includes("React Native"));
+    if (filter === "Native Android") return clientProjects.filter((p) => p.platforms.some((pl) => pl.includes("Android")) && p.stack.includes("Kotlin"));
+    return clientProjects.filter((p) => p.stack.some((s) => s === "Socket.IO" || s === "Google Maps"));
+  }, [filter]);
   return (
     <section
       id="portfolio"
@@ -50,9 +63,37 @@ export function ClientPortfolio() {
           </div>
         </Reveal>
 
-        {/* 4 Featured Client / Employee Projects */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
-          {clientProjects.map((project, index) => (
+        {/* Filter Bar */}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#E8EAF0]/10 pb-5">
+          <div role="group" aria-label="Filter client projects by technology" className="flex flex-wrap gap-2">
+            {stackFilters.map((item) => {
+              const active = filter === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(item)}
+                  className={cn(
+                    "min-h-9 rounded-full border px-4 py-1.5 font-mono text-xs tracking-wider uppercase transition-all",
+                    active
+                      ? "border-[#A477FF] bg-[#A477FF]/20 text-white shadow-[0_0_16px_rgba(164,119,255,0.25)]"
+                      : "border-[#E8EAF0]/12 bg-[#171B26]/70 text-[#E8EAF0]/70 hover:border-[#A477FF]/45 hover:text-white",
+                  )}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </div>
+          <p className="font-mono text-xs tracking-wider text-[#E8EAF0]/55 uppercase">
+            Showing {String(filteredProjects.length).padStart(2, "0")} of {String(clientProjects.length).padStart(2, "0")} Case Studies
+          </p>
+        </div>
+
+        {/* Featured Client / Employee Projects */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:gap-8">
+          {filteredProjects.map((project, index) => (
             <Reveal key={project.slug} delay={(index % 2) * 90}>
               <article className="group relative flex h-full flex-col rounded-[28px] border border-[#E8EAF0]/12 bg-[#171B26]/85 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-md transition-[transform,border-color,background-color,box-shadow] duration-300 ease-soft hover:-translate-y-1 hover:border-[#A477FF]/50 hover:bg-[#171B26] hover:shadow-[0_24px_60px_-15px_rgba(164,119,255,0.22)] sm:p-8">
                 {/* Top edge Violet prism accent */}

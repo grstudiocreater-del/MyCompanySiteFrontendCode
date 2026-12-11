@@ -60,6 +60,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/updates" className={linkClass}>
+                Updates
+              </Link>
+            </li>
           </FooterColumn>
 
           <FooterColumn title="Legal">

@@ -7,6 +7,7 @@ import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
 import { mainNav, primaryCta } from "@/data/navigation";
 import { cn, isActivePath } from "@/lib/utils";
 
@@ -68,8 +69,17 @@ export function Header() {
           </ul>
         </nav>
 
-        {/* Right: Action CTA & Mobile Menu */}
-        <div className="flex items-center gap-3">
+        {/* Right: Search, Action CTA & Mobile Menu */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+            aria-label="Open quick search (Ctrl+K)"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 text-xs text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
+          >
+            <Icon name="search" size={14} />
+            <span className="hidden xl:inline font-mono text-[11px]">Ctrl K</span>
+          </button>
           <div className="hidden sm:block">
             <Button href={primaryCta.href} size="sm" arrow>
               {primaryCta.label}

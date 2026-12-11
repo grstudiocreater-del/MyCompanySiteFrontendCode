@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
 import { Process } from "@/components/sections/Process";
+import { ProjectEstimator } from "@/components/services/ProjectEstimator";
 import { ServiceDiagram } from "@/components/services/ServiceDiagram";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -40,6 +41,13 @@ export default function ServicesPage() {
             className="sheen bg-[#555BFF] bg-none shadow-[0_0_24px_rgba(85,91,255,0.4)] hover:bg-[#6469ff]"
           >
             Start a conversation
+          </Button>
+          <Button
+            href="#estimator"
+            variant="secondary"
+            className="border-[#E8EAF0]/20 bg-white/[0.04] text-[#E8EAF0] hover:border-[#65D9E8]/50 hover:bg-white/[0.09]"
+          >
+            Scope Builder
           </Button>
           <div className="flex flex-wrap gap-1.5">
             {services.map((service) => (
@@ -110,6 +118,34 @@ export default function ServicesPage() {
               </Reveal>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      {/* Interactive Project Scope Builder */}
+      <section
+        id="estimator"
+        aria-labelledby="estimator-title"
+        className="scroll-mt-20 border-t border-[#E8EAF0]/10 bg-[#0B0E15] py-20 sm:py-24"
+      >
+        <Container>
+          <Reveal className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#65D9E8] uppercase">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#555BFF]" />
+              Interactive Scope Builder
+            </p>
+            <h2
+              id="estimator-title"
+              className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#E8EAF0] sm:text-4xl"
+            >
+              Outline your project in 30 seconds
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#E8EAF0]/70">
+              Choose your platform, required capabilities, and timeline to generate a clear technical scope you can send straight to us.
+            </p>
+          </Reveal>
+          <Reveal className="mt-10">
+            <ProjectEstimator />
+          </Reveal>
         </Container>
       </section>
 

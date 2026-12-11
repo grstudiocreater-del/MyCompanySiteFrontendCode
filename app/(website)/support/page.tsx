@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { SupportTicketForm } from "@/components/support/SupportTicketForm";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -135,6 +136,34 @@ export default function SupportPage() {
               );
             })}
           </ul>
+        </Container>
+      </section>
+
+      {/* Structured Support & Bug Report Form */}
+      <section
+        id="report"
+        aria-labelledby="report-title"
+        className="scroll-mt-20 border-t border-[#E8EAF0]/10 bg-[#0B0E15] py-20 sm:py-24"
+      >
+        <Container>
+          <Reveal className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#65D9E8] uppercase">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#555BFF]" />
+              02 // Direct Support Ticket
+            </p>
+            <h2
+              id="report-title"
+              className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#E8EAF0] sm:text-4xl"
+            >
+              Report an issue or request a feature
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#E8EAF0]/70">
+              Select the app and category below so your message routes directly to our engineering inbox with the right context.
+            </p>
+          </Reveal>
+          <Reveal className="mt-10">
+            <SupportTicketForm />
+          </Reveal>
         </Container>
       </section>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -34,6 +35,9 @@ const inputClass =
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const searchParams = useSearchParams();
+  const initialSubject = searchParams.get("subject") ?? undefined;
+  const initialMessage = searchParams.get("message") ?? undefined;
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [message, setMessage] = useState("");
@@ -168,6 +172,12 @@ export function ContactForm() {
             name: field.name,
             required: true,
             placeholder: field.placeholder,
+            defaultValue:
+              field.name === "subject"
+                ? initialSubject
+                : field.name === "message"
+                  ? initialMessage
+                  : undefined,
             disabled: loading,
             maxLength: field.name === "message" ? CONTACT_LIMITS.message : CONTACT_LIMITS[field.name],
             "aria-invalid": error ? true : undefined,

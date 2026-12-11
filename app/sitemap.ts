@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const safeBaseUrl = baseUrl.includes("example.com") ? brand.website : baseUrl;
 
   const lastModified = new Date();
-  const staticPaths = ["/", ...mainNav.map((item) => item.href), ...legalNav.map((item) => item.href)];
+  const staticPaths = ["/", "/updates", ...mainNav.map((item) => item.href), ...legalNav.map((item) => item.href)];
 
   return [
     ...staticPaths.map((path) => ({

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { QuickCallbackForm } from "@/components/contact/QuickCallbackForm";
+import { InteractiveAppLab } from "@/components/products/InteractiveAppLab";
 import { BeyondHero } from "@/components/sections/home/BeyondHero";
 import { ClientCollaborations } from "@/components/sections/home/ClientCollaborations";
 import { ClosingCta } from "@/components/sections/home/ClosingCta";
@@ -72,6 +73,11 @@ export default function HomePage() {
         <BeyondHero />
         <StudioStatement />
         <DigitalWorlds />
+        <section aria-label="Interactive App Lab" className="border-t border-[#E8EAF0]/10 bg-[#080A0F] py-16 sm:py-20">
+          <Container>
+            <InteractiveAppLab />
+          </Container>
+        </section>
         <WhatWeEngineer />
         <ClientCollaborations />
         <EngineeringProcess />

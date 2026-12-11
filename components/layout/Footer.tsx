@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { StudioClock } from "@/components/layout/StudioClock";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { legalNav, mainNav } from "@/data/navigation";
@@ -46,10 +47,7 @@ export function Footer() {
 
             <p className="mt-4 text-[15px] leading-relaxed text-zinc-400">{brand.tagline}</p>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
-              <span className="size-2 rounded-full bg-emerald-400" />
-              Available for New Projects
-            </div>
+            <StudioClock />
           </div>
 
           <FooterColumn title="Navigate">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DirectToEngineer } from "@/components/about/DirectToEngineer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { DetailVisual } from "@/components/sections/About";
 import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
@@ -115,6 +116,12 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </ol>
+        </Container>
+      </section>
+
+      <section aria-label="Builder difference and technology choices" className="border-t border-[#E8EAF0]/10 bg-[#0B0E15] py-20 sm:py-24">
+        <Container>
+          <DirectToEngineer />
         </Container>
       </section>
 

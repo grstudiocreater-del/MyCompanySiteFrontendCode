@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { brand, defaultTitle } from "@/lib/brand";
 import { OG_IMAGE } from "@/lib/metadata";
 import "./globals.css";
@@ -76,6 +77,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-[#09090b] text-[#f4f4f5]">
         {children}
+        <Script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "1a57377e406e4c9184d1ab74a7b8ca0e"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

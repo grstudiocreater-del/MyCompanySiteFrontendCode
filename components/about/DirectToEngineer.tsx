@@ -2,19 +2,19 @@ import { Icon } from "@/components/ui/Icon";
 
 const comparisons = [
   {
-    topic: "Who You Talk To",
-    gr: "Direct access to Founder & Lead Engineer Govind Rajput — the person writing your code.",
-    agency: "Account managers and sales reps relaying messages across layers.",
+    topic: "Dedicated Engineering Team",
+    gr: "Work directly with our lead engineer and specialist mobile, web, backend, and QA team — zero middlemen.",
+    agency: "Account managers and sales reps relaying messages across disconnected layers.",
+  },
+  {
+    topic: "Technology Freedom",
+    gr: "Language-agnostic engineering — we choose the best stack for your product across Mobile, Web, Backend, Cloud & AI.",
+    agency: "Forces every client into a single rigid template or one-size-fits-all CMS.",
   },
   {
     topic: "Proof of Execution",
-    gr: "Live Google Play apps (KidLearn, Lumora, TalkBridge) and production dispatch systems.",
-    agency: "Slide decks and generic portfolio templates.",
-  },
-  {
-    topic: "Architecture & Speed",
-    gr: "Lean native Kotlin, React Native, or Next.js on Cloudflare edge — fast and maintainable.",
-    agency: "Over-engineered stacks or bloated no-code wrappers that lock you in.",
+    gr: "Live Google Play apps (KidLearn, Lumora, TalkBridge) and production multi-platform client systems.",
+    agency: "Slide decks and generic portfolio mockups.",
   },
   {
     topic: "Pricing & Scope",
@@ -23,35 +23,35 @@ const comparisons = [
   },
 ] as const;
 
-const stackChoices = [
+const stackCapabilities = [
   {
-    name: "Kotlin & Jetpack Compose",
-    tag: "Native Android",
-    when: "Hardware telemetry, Play Billing, offline-first apps, and 60fps native UI.",
-    why: "Zero bridge overhead, strict type safety, and direct access to Android system APIs.",
+    name: "Mobile Engineering",
+    tag: "iOS & Android",
+    languages: ["Kotlin", "Java", "Swift", "Objective-C", "React Native", "Flutter", "Dart"],
+    when: "Native Android/iOS apps, cross-platform consumer products, hardware telemetry, and Play/App Store launches.",
   },
   {
-    name: "React Native + Socket.IO",
-    tag: "Cross-Platform",
-    when: "Two-sided marketplaces, live GPS dispatch, and simultaneous iOS + Android launches.",
-    why: "Shared TypeScript business logic with native map & WebSocket performance.",
+    name: "Web & Frontend",
+    tag: "Modern Web",
+    languages: ["TypeScript", "JavaScript", "React", "Next.js", "Angular", "Vue", "HTML5 / CSS3", "Tailwind CSS"],
+    when: "SaaS dashboards, high-speed web apps, e-commerce platforms, and responsive enterprise portals.",
   },
   {
-    name: "On-Device AI (Whisper)",
-    tag: "Edge Privacy",
-    when: "Speech recognition and translation that must work offline with zero cloud costs.",
-    why: "Instant local inference, full user privacy, and no recurring per-minute API bills.",
+    name: "Backend & APIs",
+    tag: "Scalable Systems",
+    languages: ["Node.js", "Python", "Go", "Java (Spring Boot)", "C# / .NET", "PHP / Laravel", "Rust", "Ruby"],
+    when: "REST & GraphQL APIs, real-time WebSockets, microservices, payment integrations, and legacy modernization.",
   },
   {
-    name: "Next.js 16 & Cloudflare Workers",
-    tag: "Web & APIs",
-    when: "High-speed marketing sites, SaaS dashboards, and globally distributed APIs.",
-    why: "Sub-50ms edge responses worldwide with minimal infrastructure overhead.",
+    name: "Data, AI & Cloud",
+    tag: "Infrastructure",
+    languages: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Supabase", "AWS / GCP", "Cloudflare", "Docker"],
+    when: "Cloud-native deployments, CI/CD pipelines, on-device & cloud AI/ML workflows, and high-availability data.",
   },
 ] as const;
 
 /**
- * Highlights GR Studio Creator's builder-first, direct-to-engineer model and stack choices.
+ * Highlights GR Studio Creator's engineering team model and full-spectrum technology capabilities.
  */
 export function DirectToEngineer() {
   return (
@@ -60,7 +60,7 @@ export function DirectToEngineer() {
       <div className="rounded-[28px] border border-[#E8EAF0]/12 bg-[#171B26]/80 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-8 lg:p-10">
         <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#65D9E8] uppercase">
           <span aria-hidden className="size-1.5 rounded-full bg-[#555BFF]" />
-          Builder-First Difference
+          Engineering-First Software Company
         </p>
         <h3 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-[#E8EAF0] sm:text-4xl">
           GR Studio Creator vs. Typical Agencies
@@ -92,18 +92,21 @@ export function DirectToEngineer() {
         </div>
       </div>
 
-      {/* Why We Pick This Stack */}
+      {/* Full-Spectrum Technology Capabilities */}
       <div>
         <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#A477FF] uppercase">
           <span aria-hidden className="size-1.5 rounded-full bg-[#A477FF]" />
-          Architecture Matrix
+          Full-Spectrum Engineering Team
         </p>
         <h3 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-[#E8EAF0] sm:text-4xl">
-          Why we pick each technology
+          Every language and stack your product needs
         </h3>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#E8EAF0]/70">
+          We never force your project into a single language. Our engineering team builds across mobile, web, backend, cloud, and AI ecosystems based on what fits your product best.
+        </p>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {stackChoices.map((item) => (
+          {stackCapabilities.map((item) => (
             <article
               key={item.name}
               className="rounded-[24px] border border-[#E8EAF0]/12 bg-[#171B26]/75 p-6 transition-colors hover:border-[#555BFF]/45"
@@ -114,16 +117,19 @@ export function DirectToEngineer() {
                   {item.tag}
                 </span>
               </div>
-              <dl className="mt-4 space-y-2.5 text-sm">
-                <div>
-                  <dt className="font-mono text-[10px] tracking-wider text-[#E8EAF0]/50 uppercase">Best Used For</dt>
-                  <dd className="mt-0.5 text-[#E8EAF0]/80">{item.when}</dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] tracking-wider text-[#E8EAF0]/50 uppercase">Why It Wins</dt>
-                  <dd className="mt-0.5 text-[#E8EAF0]/70">{item.why}</dd>
-                </div>
-              </dl>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {item.languages.map((lang) => (
+                  <span
+                    key={lang}
+                    className="rounded-lg border border-[#E8EAF0]/12 bg-[#080A0F]/80 px-2.5 py-1 font-mono text-[11px] text-[#E8EAF0]/85"
+                  >
+                    {lang}
+                  </span>
+                ))}
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-[#E8EAF0]/70">{item.when}</p>
             </article>
           ))}
         </div>

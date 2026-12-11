@@ -7,33 +7,52 @@ import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const platforms = [
-  { id: "android", label: "Native Android (Kotlin)", stack: "Kotlin, Jetpack Compose, Hilt, Room" },
-  { id: "react-native", label: "React Native (iOS & Android)", stack: "React Native, TypeScript, Reanimated" },
-  { id: "web", label: "Web App (Next.js)", stack: "Next.js 16, React 19, Tailwind CSS, Cloudflare" },
-  { id: "backend", label: "Backend & APIs", stack: "Node.js, TypeScript, PostgreSQL, REST / WebSockets" },
+  {
+    id: "mobile",
+    label: "Mobile Apps (iOS & Android)",
+    stack: "Kotlin, Java, Swift, React Native, Flutter / Dart",
+  },
+  {
+    id: "web",
+    label: "Web Platforms & SaaS",
+    stack: "TypeScript, JavaScript, React, Next.js, Angular, Vue",
+  },
+  {
+    id: "backend",
+    label: "Backend, APIs & Microservices",
+    stack: "Node.js, Python, Go, Java / Spring Boot, C# / .NET, PHP, Rust",
+  },
+  {
+    id: "fullstack",
+    label: "Full-Stack / Custom Enterprise",
+    stack: "Cross-platform Mobile + Web + Cloud (AWS, GCP, Cloudflare, Docker)",
+  },
 ] as const;
 
 const capabilities = [
-  "Auth & User Profiles",
+  "Auth & User Roles",
   "Real-Time / WebSockets",
   "Maps & GPS Tracking",
-  "Payments / Play Billing",
-  "Offline / On-Device AI",
-  "Admin Dashboard",
+  "Payments & Subscriptions",
+  "AI / ML Integration",
+  "Admin & Analytics Dashboard",
+  "Third-Party API Sync",
+  "Cloud & DevOps Setup",
 ] as const;
 
 const timelines = [
   { id: "mvp", label: "Fast MVP (4-6 weeks)", note: "Core user flow, rapid validation, store/web launch" },
   { id: "standard", label: "Standard (2-3 months)", note: "Full feature set, polish, analytics & automated QA" },
-  { id: "scale", label: "Full Scale (3+ months)", note: "Multi-role platform, real-time backend & ongoing iteration" },
+  { id: "scale", label: "Full Scale (3+ months)", note: "Multi-team platform, scalable backend & ongoing iteration" },
 ] as const;
 
 /**
  * Interactive project scope builder for potential clients on /services.
  */
 export function ProjectEstimator() {
-  const [platformId, setPlatformId] = useState<string>("react-native");
-  const [selectedCaps, setSelectedCaps] = useState<string[]>(["Auth & User Profiles"]);
+  const [platformId, setPlatformId] = useState<string>("fullstack");
+  const [selectedCaps, setSelectedCaps] = useState<string[]>(["Auth & User Roles"]);
+  const [preferredTech, setPreferredTech] = useState("");
   const [timelineId, setTimelineId] = useState<string>("standard");
 
   const platform = platforms.find((p) => p.id === platformId) ?? platforms[0];
@@ -51,13 +70,14 @@ export function ProjectEstimator() {
       capCount <= 2 && timelineId === "mvp"
         ? "Focused MVP Sprint"
         : capCount >= 4 || timelineId === "scale"
-          ? "Full-Stack Platform Build"
+          ? "Full-Scale Engineering Build"
           : "Multi-Phase Product Build";
 
+    const stackText = preferredTech.trim() ? `${preferredTech.trim()} (${platform.stack})` : platform.stack;
     const subject = `Project Scope: ${platform.label} (${tier})`;
     const message = [
       `Platform: ${platform.label}`,
-      `Recommended Stack: ${platform.stack}`,
+      `Tech / Languages: ${stackText}`,
       `Capabilities: ${selectedCaps.length > 0 ? selectedCaps.join(", ") : "Core features"}`,
       `Target Timeline: ${timeline.label}`,
       `Engagement Tier: ${tier}`,
@@ -65,12 +85,12 @@ export function ProjectEstimator() {
       "Project goals / additional details:",
     ].join("\n");
 
-    return { tier, subject, message };
-  }, [platform, selectedCaps, timeline, timelineId]);
+    return { tier, stackText, subject, message };
+  }, [platform, preferredTech, selectedCaps, timeline, timelineId]);
 
   const contactHref = `/contact?subject=${encodeURIComponent(summary.subject)}&message=${encodeURIComponent(summary.message)}`;
   const whatsappHref = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
-    `Hi ${brand.shortName}, here is my project scope:\n\n${summary.message}`,
+    `Hi ${brand.shortName} team, here is our project scope:\n\n${summary.message}`,
   )}`;
 
   return (
@@ -79,7 +99,7 @@ export function ProjectEstimator() {
         {/* Left: Interactive Options */}
         <div className="space-y-7">
           <div>
-            <p className="font-mono text-[11px] tracking-wider text-[#65D9E8] uppercase">1. Primary Platform</p>
+            <p className="font-mono text-[11px] tracking-wider text-[#65D9E8] uppercase">1. Solution Category</p>
             <div role="group" aria-label="Select platform" className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {platforms.map((item) => {
                 const active = item.id === platformId;
@@ -105,8 +125,22 @@ export function ProjectEstimator() {
           </div>
 
           <div>
+            <label htmlFor="estimator-tech" className="block font-mono text-[11px] tracking-wider text-[#65D9E8] uppercase">
+              2. Preferred Language or Stack <span className="text-[#E8EAF0]/45">(Optional — our team supports all major stacks)</span>
+            </label>
+            <input
+              id="estimator-tech"
+              type="text"
+              value={preferredTech}
+              onChange={(e) => setPreferredTech(e.target.value)}
+              placeholder="e.g. Python + React, Flutter + Go, .NET, Java Spring Boot, or Team Recommends"
+              className="mt-2.5 w-full rounded-2xl border border-[#E8EAF0]/12 bg-[#080A0F]/85 px-4 py-3 text-[15px] text-[#E8EAF0] placeholder:text-[#E8EAF0]/35 transition-[border-color,box-shadow] duration-200 focus:border-[#555BFF] focus:outline-none focus:ring-4 focus:ring-[#555BFF]/20"
+            />
+          </div>
+
+          <div>
             <p className="font-mono text-[11px] tracking-wider text-[#65D9E8] uppercase">
-              2. Key Capabilities <span className="text-[#E8EAF0]/45">(Select all that apply)</span>
+              3. Key Capabilities <span className="text-[#E8EAF0]/45">(Select all that apply)</span>
             </p>
             <div role="group" aria-label="Select capabilities" className="mt-3 flex flex-wrap gap-2">
               {capabilities.map((cap) => {
@@ -133,7 +167,7 @@ export function ProjectEstimator() {
           </div>
 
           <div>
-            <p className="font-mono text-[11px] tracking-wider text-[#65D9E8] uppercase">3. Target Timeline</p>
+            <p className="font-mono text-[11px] tracking-wider text-[#65D9E8] uppercase">4. Target Timeline</p>
             <div role="group" aria-label="Select timeline" className="mt-3 grid gap-2.5 sm:grid-cols-3">
               {timelines.map((item) => {
                 const active = item.id === timelineId;
@@ -167,12 +201,12 @@ export function ProjectEstimator() {
 
             <dl className="mt-5 space-y-3 border-t border-[#E8EAF0]/10 pt-5 text-sm">
               <div>
-                <dt className="font-mono text-[11px] text-[#E8EAF0]/50 uppercase">Platform</dt>
+                <dt className="font-mono text-[11px] text-[#E8EAF0]/50 uppercase">Solution</dt>
                 <dd className="mt-0.5 font-medium text-[#E8EAF0]">{platform.label}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] text-[#E8EAF0]/50 uppercase">Recommended Stack</dt>
-                <dd className="mt-0.5 font-mono text-xs text-[#65D9E8]">{platform.stack}</dd>
+                <dt className="font-mono text-[11px] text-[#E8EAF0]/50 uppercase">Supported Tech / Languages</dt>
+                <dd className="mt-0.5 font-mono text-xs text-[#65D9E8]">{summary.stackText}</dd>
               </div>
               <div>
                 <dt className="font-mono text-[11px] text-[#E8EAF0]/50 uppercase">Selected Capabilities</dt>

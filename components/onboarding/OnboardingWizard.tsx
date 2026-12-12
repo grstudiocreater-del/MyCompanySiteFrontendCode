@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { normalizeContact, validateContact } from "@/lib/validation";
 
 const STORAGE_KEY = "gr_onboarding_draft_v1";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const steps = [
   "Client Info",
@@ -52,6 +53,46 @@ const emptyDraft: OnboardingDraft = {
 const inputClass =
   "w-full rounded-2xl border border-[#E8EAF0]/12 bg-[#080A0F]/85 px-4 py-3 text-[15px] text-[#E8EAF0] placeholder:text-[#E8EAF0]/35 focus:border-[#555BFF] focus:outline-none focus:ring-4 focus:ring-[#555BFF]/20";
 
+function validateStep(stepIndex: number, draft: OnboardingDraft): string {
+  switch (stepIndex) {
+    case 0: {
+      if (draft.clientName.trim().length < 2) return "Please enter your full name (at least 2 characters).";
+      if (!EMAIL_PATTERN.test(draft.clientEmail.trim())) return "Please enter a valid work email address.";
+      if (draft.companyName.trim().length < 2) return "Please enter your company or organization name.";
+      return "";
+    }
+    case 1: {
+      if (draft.projectTitle.trim().length < 3) return "Please enter a project title (at least 3 characters).";
+      if (draft.projectSummary.trim().length < 10) return "Please enter a brief project summary (at least 10 characters).";
+      return "";
+    }
+    case 2: {
+      if (draft.businessGoals.trim().length < 10) return "Please describe your business objectives (at least 10 characters).";
+      if (draft.targetUsers.trim().length < 5) return "Please describe your target users or regions.";
+      return "";
+    }
+    case 3: {
+      if (draft.platforms.trim().length < 2) return "Please specify your target platforms.";
+      if (draft.techPreferences.trim().length < 2) return "Please enter preferred tech stack or write 'Team Recommends'.";
+      return "";
+    }
+    case 4: {
+      if (draft.designLinks.trim().length < 5) return "Please provide design reference links or write 'No design files yet'.";
+      return "";
+    }
+    case 5: {
+      if (draft.attachmentNotes.trim().length < 5) return "Please share document links or write 'No attachments yet'.";
+      return "";
+    }
+    case 6: {
+      if (draft.stakeholders.trim().length < 3) return "Please list project stakeholders or decision makers.";
+      return "";
+    }
+    default:
+      return "";
+  }
+}
+
 export function OnboardingWizard() {
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<OnboardingDraft>(emptyDraft);
@@ -74,6 +115,9 @@ export function OnboardingWizard() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  const currentStepError = validateStep(step, draft);
+  const canProceed = currentStepError === "";
+
   function updateField<K extends keyof OnboardingDraft>(key: K, value: OnboardingDraft[K]) {
     setDraft((prev) => ({ ...prev, [key]: value }));
     setError("");
@@ -90,12 +134,9 @@ export function OnboardingWizard() {
   }
 
   function nextStep() {
-    if (step === 0 && (!draft.clientName.trim() || !draft.clientEmail.trim())) {
-      setError("Please enter your name and email address to continue.");
-      return;
-    }
-    if (step === 1 && !draft.projectTitle.trim()) {
-      setError("Please enter a project title.");
+    const stepErr = validateStep(step, draft);
+    if (stepErr) {
+      setError(stepErr);
       return;
     }
     setError("");
@@ -105,21 +146,30 @@ export function OnboardingWizard() {
   async function handleSubmit() {
     if (status === "loading") return;
 
+    for (let i = 0; i < steps.length - 1; i++) {
+      const stepErr = validateStep(i, draft);
+      if (stepErr) {
+        setStep(i);
+        setError(stepErr);
+        return;
+      }
+    }
+
     const payload = normalizeContact({
       name: draft.clientName,
       email: draft.clientEmail,
       subject: `Client Onboarding: ${draft.projectTitle || "New Project"}`,
       message: [
-        `Company: ${draft.companyName || "Not provided"}`,
+        `Company: ${draft.companyName}`,
         `Project Title: ${draft.projectTitle}`,
-        `Summary: ${draft.projectSummary || "Not provided"}`,
-        `Business Goals: ${draft.businessGoals || "Not provided"}`,
-        `Target Users: ${draft.targetUsers || "Not provided"}`,
+        `Summary: ${draft.projectSummary}`,
+        `Business Goals: ${draft.businessGoals}`,
+        `Target Users: ${draft.targetUsers}`,
         `Platforms: ${draft.platforms}`,
-        `Tech Preferences: ${draft.techPreferences || "Team Recommends"}`,
-        `Design References: ${draft.designLinks || "None"}`,
-        `Attachment / Spec Links: ${draft.attachmentNotes || "None"}`,
-        `Stakeholders: ${draft.stakeholders || "Not provided"}`,
+        `Tech Preferences: ${draft.techPreferences}`,
+        `Design References: ${draft.designLinks}`,
+        `Attachment / Spec Links: ${draft.attachmentNotes}`,
+        `Stakeholders: ${draft.stakeholders}`,
       ].join("\n"),
     });
 
@@ -200,11 +250,13 @@ export function OnboardingWizard() {
             <button
               key={label}
               type="button"
+              disabled={idx > step}
               onClick={() => idx <= step && setStep(idx)}
               title={label}
+              aria-label={`Step ${idx + 1}: ${label}`}
               className={cn(
                 "h-2 rounded-full transition-colors",
-                idx <= step ? "bg-[#555BFF]" : "bg-white/[0.08]",
+                idx <= step ? "bg-[#555BFF]" : "cursor-not-allowed bg-white/[0.08]",
               )}
             />
           ))}
@@ -217,9 +269,12 @@ export function OnboardingWizard() {
         {step === 0 && (
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Client Name *</label>
+              <label htmlFor="ob-client-name" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Client Name *</label>
               <input
+                id="ob-client-name"
+                name="clientName"
                 type="text"
+                required
                 value={draft.clientName}
                 onChange={(e) => updateField("clientName", e.target.value)}
                 placeholder="Full name"
@@ -227,9 +282,12 @@ export function OnboardingWizard() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Work Email *</label>
+              <label htmlFor="ob-client-email" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Work Email *</label>
               <input
+                id="ob-client-email"
+                name="clientEmail"
                 type="email"
+                required
                 value={draft.clientEmail}
                 onChange={(e) => updateField("clientEmail", e.target.value)}
                 placeholder="you@company.com"
@@ -237,9 +295,12 @@ export function OnboardingWizard() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Company / Organization</label>
+              <label htmlFor="ob-company" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Company / Organization *</label>
               <input
+                id="ob-company"
+                name="companyName"
                 type="text"
+                required
                 value={draft.companyName}
                 onChange={(e) => updateField("companyName", e.target.value)}
                 placeholder="Company name"
@@ -252,9 +313,12 @@ export function OnboardingWizard() {
         {step === 1 && (
           <div className="space-y-4">
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Project Title *</label>
+              <label htmlFor="ob-project-title" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Project Title *</label>
               <input
+                id="ob-project-title"
+                name="projectTitle"
                 type="text"
+                required
                 value={draft.projectTitle}
                 onChange={(e) => updateField("projectTitle", e.target.value)}
                 placeholder="e.g. Logistics Dispatch Mobile App"
@@ -262,9 +326,12 @@ export function OnboardingWizard() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Project Summary</label>
+              <label htmlFor="ob-project-summary" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Project Summary *</label>
               <textarea
+                id="ob-project-summary"
+                name="projectSummary"
                 rows={4}
+                required
                 value={draft.projectSummary}
                 onChange={(e) => updateField("projectSummary", e.target.value)}
                 placeholder="Describe the core product and problem you are solving..."
@@ -277,9 +344,12 @@ export function OnboardingWizard() {
         {step === 2 && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Business Objectives</label>
+              <label htmlFor="ob-business-goals" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Business Objectives *</label>
               <textarea
+                id="ob-business-goals"
+                name="businessGoals"
                 rows={4}
+                required
                 value={draft.businessGoals}
                 onChange={(e) => updateField("businessGoals", e.target.value)}
                 placeholder="Key outcomes, launch milestones, or revenue model..."
@@ -287,9 +357,12 @@ export function OnboardingWizard() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Target Users &amp; Regions</label>
+              <label htmlFor="ob-target-users" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Target Users &amp; Regions *</label>
               <textarea
+                id="ob-target-users"
+                name="targetUsers"
                 rows={4}
+                required
                 value={draft.targetUsers}
                 onChange={(e) => updateField("targetUsers", e.target.value)}
                 placeholder="Who uses the app and where are they located?"
@@ -302,9 +375,12 @@ export function OnboardingWizard() {
         {step === 3 && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Target Platforms</label>
+              <label htmlFor="ob-platforms" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Target Platforms *</label>
               <input
+                id="ob-platforms"
+                name="platforms"
                 type="text"
+                required
                 value={draft.platforms}
                 onChange={(e) => updateField("platforms", e.target.value)}
                 placeholder="Android, iOS, Web, Backend APIs"
@@ -312,12 +388,15 @@ export function OnboardingWizard() {
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Preferred Tech / Integrations</label>
+              <label htmlFor="ob-tech" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">Preferred Tech / Integrations *</label>
               <input
+                id="ob-tech"
+                name="techPreferences"
                 type="text"
+                required
                 value={draft.techPreferences}
                 onChange={(e) => updateField("techPreferences", e.target.value)}
-                placeholder="e.g. Kotlin, React Native, Next.js, Go, Stripe, Maps"
+                placeholder="e.g. Kotlin, React Native, Next.js, Go, or Team Recommends"
                 className={cn(inputClass, "mt-2")}
               />
             </div>
@@ -326,14 +405,17 @@ export function OnboardingWizard() {
 
         {step === 4 && (
           <div>
-            <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">
-              Figma / Design References &amp; Brand Guidelines
+            <label htmlFor="ob-design-links" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">
+              Figma / Design References &amp; Brand Guidelines *
             </label>
             <textarea
+              id="ob-design-links"
+              name="designLinks"
               rows={4}
+              required
               value={draft.designLinks}
               onChange={(e) => updateField("designLinks", e.target.value)}
-              placeholder="Paste links to Figma, brand assets, or reference apps/sites..."
+              placeholder="Paste links to Figma, brand assets, or write 'No design files yet'..."
               className={cn(inputClass, "mt-2")}
             />
           </div>
@@ -342,13 +424,19 @@ export function OnboardingWizard() {
         {step === 5 && (
           <div className="space-y-3">
             <div className="rounded-2xl border border-amber-400/25 bg-amber-400/10 p-4 text-xs leading-relaxed text-amber-200/90">
-              <strong>Protected File Uploads:</strong> Direct binary file storage requires a private Cloudflare R2 bucket and client session auth (not yet provisioned). Share secure document links (Google Drive / Notion / Figma) below or send files directly to {brand.email}.
+              <strong>Protected File Uploads:</strong> Direct binary file storage requires a private Cloudflare R2 bucket and client session auth (not yet provisioned). Share secure document links (Google Drive / Notion / Figma) below or write &ldquo;No attachments yet&rdquo;.
             </div>
+            <label htmlFor="ob-attachments" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">
+              Document / Spec Links *
+            </label>
             <textarea
+              id="ob-attachments"
+              name="attachmentNotes"
               rows={3}
+              required
               value={draft.attachmentNotes}
               onChange={(e) => updateField("attachmentNotes", e.target.value)}
-              placeholder="Paste links to PRDs, architecture specs, or API docs..."
+              placeholder="Paste links to PRDs, architecture specs, or write 'No attachments yet'..."
               className={inputClass}
             />
           </div>
@@ -356,11 +444,14 @@ export function OnboardingWizard() {
 
         {step === 6 && (
           <div>
-            <label className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">
-              Project Stakeholders &amp; Decision Makers
+            <label htmlFor="ob-stakeholders" className="block font-mono text-[11px] text-[#E8EAF0]/75 uppercase">
+              Project Stakeholders &amp; Decision Makers *
             </label>
             <textarea
+              id="ob-stakeholders"
+              name="stakeholders"
               rows={3}
+              required
               value={draft.stakeholders}
               onChange={(e) => updateField("stakeholders", e.target.value)}
               placeholder="Names and roles of team members involved in reviews/approvals..."
@@ -372,10 +463,11 @@ export function OnboardingWizard() {
         {step === 7 && (
           <div className="rounded-2xl border border-[#E8EAF0]/10 bg-[#080A0F]/80 p-5 text-sm space-y-2">
             <p className="font-mono text-xs text-[#65D9E8] uppercase">Final Review</p>
-            <p><strong className="text-white">Client:</strong> {draft.clientName} ({draft.clientEmail})</p>
+            <p><strong className="text-white">Client:</strong> {draft.clientName} ({draft.clientEmail}) — {draft.companyName}</p>
             <p><strong className="text-white">Project:</strong> {draft.projectTitle}</p>
             <p><strong className="text-white">Platforms:</strong> {draft.platforms}</p>
-            <p><strong className="text-white">Tech Preferences:</strong> {draft.techPreferences || "Team Recommends"}</p>
+            <p><strong className="text-white">Tech Preferences:</strong> {draft.techPreferences}</p>
+            <p><strong className="text-white">Stakeholders:</strong> {draft.stakeholders}</p>
           </div>
         )}
 
@@ -387,7 +479,10 @@ export function OnboardingWizard() {
         <button
           type="button"
           disabled={step === 0}
-          onClick={() => setStep((s) => Math.max(0, s - 1))}
+          onClick={() => {
+            setError("");
+            setStep((s) => Math.max(0, s - 1));
+          }}
           className="min-h-10 rounded-full border border-[#E8EAF0]/15 bg-white/[0.04] px-5 py-2 text-xs font-medium text-[#E8EAF0] disabled:opacity-40"
         >
           ← Previous
@@ -396,8 +491,10 @@ export function OnboardingWizard() {
         {step < steps.length - 1 ? (
           <button
             type="button"
+            disabled={!canProceed}
             onClick={nextStep}
-            className="sheen inline-flex min-h-10 items-center gap-2 rounded-full bg-[#555BFF] px-6 py-2 text-sm font-medium text-white hover:bg-[#6469ff]"
+            title={!canProceed ? currentStepError : undefined}
+            className="sheen inline-flex min-h-10 items-center gap-2 rounded-full bg-[#555BFF] px-6 py-2 text-sm font-medium text-white hover:bg-[#6469ff] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <span>Next Step</span>
             <Icon name="arrow-right" size={15} />

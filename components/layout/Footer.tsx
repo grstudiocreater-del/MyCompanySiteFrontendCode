@@ -4,7 +4,7 @@ import Image from "next/image";
 import { StudioClock } from "@/components/layout/StudioClock";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
-import { legalNav, mainNav } from "@/data/navigation";
+import { legalNav } from "@/data/navigation";
 import { brand } from "@/lib/brand";
 
 function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
@@ -28,7 +28,7 @@ export function Footer() {
       <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-indigo-600/10 blur-3xl" />
 
       <Container className="relative pt-16 pb-10 sm:pt-20">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_1.05fr_0.95fr_1.35fr]">
           <div className="max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2.5 rounded-lg">
               <span className="relative block size-9 shrink-0">
@@ -50,92 +50,37 @@ export function Footer() {
             <StudioClock />
           </div>
 
-          <FooterColumn title="Navigate">
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/project-assistant" className={linkClass}>
-                AI Requirement Assistant
-              </Link>
-            </li>
-            <li>
-              <Link href="/lab" className={linkClass}>
-                Engineering Lab
-              </Link>
-            </li>
-            <li>
-              <Link href="/architecture" className={linkClass}>
-                Architecture Explorer
-              </Link>
-            </li>
-            <li>
-              <Link href="/open-source" className={linkClass}>
-                Open Source
-              </Link>
-            </li>
-            <li>
-              <Link href="/api-playground" className={linkClass}>
-                API Playground
-              </Link>
-            </li>
-            <li>
-              <Link href="/onboarding" className={linkClass}>
-                Client Onboarding
-              </Link>
-            </li>
-            <li>
-              <Link href="/careers" className={linkClass}>
-                Careers
-              </Link>
-            </li>
-            <li>
-              <Link href="/referral" className={linkClass}>
-                Referral Program
-              </Link>
-            </li>
-            <li>
-              <Link href="/trust" className={linkClass}>
-                Trust Center
-              </Link>
-            </li>
-            <li>
-              <Link href="/updates" className={linkClass}>
-                Updates
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights" className={linkClass}>
-                Insights
-              </Link>
-            </li>
-            <li>
-              <Link href="/project-estimator" className={linkClass}>
-                Budget Estimator
-              </Link>
-            </li>
-            <li>
-              <Link href="/feedback" className={linkClass}>
-                Feedback &amp; Roadmap
-              </Link>
-            </li>
-            <li>
-              <Link href="/status" className={linkClass}>
-                System Status
-              </Link>
-            </li>
-            <li>
-              <Link href="/client-portal" className={linkClass}>
-                Client Portal
-              </Link>
-            </li>
+          <FooterColumn title="Company">
+            <li><Link href="/products" className={linkClass}>Products</Link></li>
+            <li><Link href="/portfolio" className={linkClass}>Portfolio</Link></li>
+            <li><Link href="/services" className={linkClass}>Services</Link></li>
+            <li><Link href="/about" className={linkClass}>About</Link></li>
+            <li><Link href="/careers" className={linkClass}>Careers</Link></li>
+            <li><Link href="/contact" className={linkClass}>Contact</Link></li>
           </FooterColumn>
 
-          <FooterColumn title="Legal">
+          <FooterColumn title="Engineering">
+            <li><Link href="/lab" className={linkClass}>Engineering Lab</Link></li>
+            <li><Link href="/architecture" className={linkClass}>Architecture Explorer</Link></li>
+            <li><Link href="/open-source" className={linkClass}>Open Source</Link></li>
+            <li><Link href="/api-playground" className={linkClass}>API Playground</Link></li>
+            <li><Link href="/project-estimator" className={linkClass}>Scope &amp; Quote Planner</Link></li>
+            <li><Link href="/project-assistant" className={linkClass}>AI Assistant</Link></li>
+            <li><Link href="/insights" className={linkClass}>Insights</Link></li>
+          </FooterColumn>
+
+          <FooterColumn title="Ecosystem">
+            <li><Link href="/onboarding" className={linkClass}>Client Onboarding</Link></li>
+            <li><Link href="/portal" className={linkClass}>Client Portal</Link></li>
+            <li><Link href="/feedback" className={linkClass}>Feedback &amp; Roadmap</Link></li>
+            <li><Link href="/updates" className={linkClass}>Updates</Link></li>
+            <li><Link href="/referral" className={linkClass}>Referral Program</Link></li>
+            <li><Link href="/support" className={linkClass}>Support</Link></li>
+          </FooterColumn>
+
+          <FooterColumn title="Trust &amp; Connect">
+            <li><Link href="/trust" className={linkClass}>Trust Center</Link></li>
+            <li><Link href="/status" className={linkClass}>System Status</Link></li>
             {legalNav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkClass}>
@@ -143,16 +88,13 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-          </FooterColumn>
-
-          <FooterColumn title="Connect">
-            <li>
-              <a href={`mailto:${brand.email}`} className={`${linkClass} group break-all`}>
+            <li className="pt-2">
+              <a href={`mailto:${brand.email}`} className={`${linkClass} group whitespace-nowrap text-[14px]`}>
                 <Icon name="mail" size={16} className="shrink-0 text-indigo-400" />
                 {brand.email}
               </a>
             </li>
-            <li className="mt-3">
+            <li className="mt-2">
               <Link
                 href="/contact"
                 className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"

@@ -13,6 +13,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { getProduct, products } from "@/data/products";
 import { changelogEntries } from "@/data/changelog";
 import { assetExists } from "@/lib/assets";
+import { brand } from "@/lib/brand";
 import { createMetadata } from "@/lib/metadata";
 import { cn, pad } from "@/lib/utils";
 
@@ -50,8 +51,38 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const iconSrc = assetExists(product.icon) ? product.icon : null;
   const changelog = changelogEntries.find((entry) => entry.productSlug === product.slug);
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: product.name,
+        applicationCategory: product.category,
+        operatingSystem: "Android",
+        description: product.shortDescription,
+        url: `${brand.website}/products/${product.slug}`,
+        publisher: {
+          "@type": "Organization",
+          name: brand.name,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: brand.website },
+          { "@type": "ListItem", position: 2, name: "Products", item: `${brand.website}/products` },
+          { "@type": "ListItem", position: 3, name: product.name, item: `${brand.website}/products/${product.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="bg-[#080A0F]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
       {/* Cinematic Product Hero */}
       <section className="relative overflow-hidden border-b border-[#E8EAF0]/10 pt-8 pb-16 sm:pt-12 sm:pb-24">
         <div
@@ -172,6 +203,24 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                     </li>
                   ))}
                 </ul>
+              )}
+
+              {product.techStack && product.techStack.length > 0 && (
+                <div className="mt-6">
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-[#E8EAF0]/55 uppercase">
+                    Technology Stack
+                  </p>
+                  <ul aria-label="Technology stack" className="mt-2.5 flex flex-wrap gap-2">
+                    {product.techStack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-lg border border-[#555BFF]/30 bg-[#555BFF]/10 px-2.5 py-1 font-mono text-[11px] text-[#65D9E8]"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </div>
 
@@ -297,10 +346,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </section>
       )}
 
-      {/* Release Notes */}
+      {/* Release Notes & Documentation */}
       {changelog && (
-        <section aria-label="Release notes" className="border-t border-[#E8EAF0]/10 bg-[#0B0E15] py-16 sm:py-20">
-          <Container>
+        <section aria-label="Release notes and documentation" className="border-t border-[#E8EAF0]/10 bg-[#0B0E15] py-16 sm:py-20">
+          <Container className="space-y-6">
             <Reveal>
               <div className="rounded-[28px] border border-[#E8EAF0]/12 bg-[#171B26]/80 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -332,6 +381,34 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                     </li>
                   ))}
                 </ul>
+              </div>
+            </Reveal>
+
+            {/* Getting Started & Documentation */}
+            <Reveal>
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="rounded-2xl border border-[#E8EAF0]/10 bg-[#171B26]/75 p-5">
+                  <p className="font-mono text-[10px] tracking-wider text-[#65D9E8] uppercase">Getting Started</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#E8EAF0]/75">
+                    {isLive
+                      ? `Install ${product.name} directly from Google Play (${product.packageId}) on Android.`
+                      : `Request access via the Closed Testing form above using your Google Play email (${product.packageId}).`}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#E8EAF0]/10 bg-[#171B26]/75 p-5">
+                  <p className="font-mono text-[10px] tracking-wider text-[#A477FF] uppercase">Troubleshooting</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#E8EAF0]/75">
+                    Ensure you are on the latest build and review permissions or device steps on our{" "}
+                    <Link href="/support" className="text-[#65D9E8] underline underline-offset-4">Support Hub</Link>.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#E8EAF0]/10 bg-[#171B26]/75 p-5">
+                  <p className="font-mono text-[10px] tracking-wider text-[#65D9E8] uppercase">Feedback &amp; Roadmap</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#E8EAF0]/75">
+                    Suggest improvements or track upcoming milestones in the{" "}
+                    <Link href="/feedback" className="text-[#65D9E8] underline underline-offset-4">Feedback Portal</Link>.
+                  </p>
+                </div>
               </div>
             </Reveal>
           </Container>

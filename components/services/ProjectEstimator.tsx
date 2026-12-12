@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { trackEvent } from "@/lib/analytics";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -59,6 +60,7 @@ export function ProjectEstimator() {
   const timeline = timelines.find((t) => t.id === timelineId) ?? timelines[1];
 
   function toggleCap(cap: string) {
+    trackEvent("scope_builder_started", { tool: "services_scope_builder" }, { onceKey: "services_scope" });
     setSelectedCaps((prev) =>
       prev.includes(cap) ? prev.filter((item) => item !== cap) : [...prev, cap],
     );
@@ -110,7 +112,7 @@ export function ProjectEstimator() {
                     aria-pressed={active}
                     onClick={() => setPlatformId(item.id)}
                     className={cn(
-                      "rounded-2xl border px-4 py-3 text-left transition-all",
+                      "cursor-pointer rounded-2xl border px-4 py-3 text-left transition-all",
                       active
                         ? "border-[#555BFF] bg-[#555BFF]/20 text-white shadow-[0_0_20px_rgba(85,91,255,0.22)]"
                         : "border-[#E8EAF0]/12 bg-[#080A0F]/65 text-[#E8EAF0]/75 hover:border-[#65D9E8]/40 hover:text-white",
@@ -152,7 +154,7 @@ export function ProjectEstimator() {
                     aria-pressed={active}
                     onClick={() => toggleCap(cap)}
                     className={cn(
-                      "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 py-1.5 font-mono text-xs transition-all",
+                      "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 font-mono text-xs transition-all",
                       active
                         ? "border-[#65D9E8]/70 bg-[#65D9E8]/15 text-[#65D9E8]"
                         : "border-[#E8EAF0]/12 bg-[#080A0F]/65 text-[#E8EAF0]/70 hover:border-[#65D9E8]/40 hover:text-white",
@@ -178,7 +180,7 @@ export function ProjectEstimator() {
                     aria-pressed={active}
                     onClick={() => setTimelineId(item.id)}
                     className={cn(
-                      "rounded-2xl border px-4 py-3 text-left transition-all",
+                      "cursor-pointer rounded-2xl border px-4 py-3 text-left transition-all",
                       active
                         ? "border-[#A477FF] bg-[#A477FF]/18 text-white"
                         : "border-[#E8EAF0]/12 bg-[#080A0F]/65 text-[#E8EAF0]/75 hover:border-[#A477FF]/45 hover:text-white",
@@ -235,6 +237,7 @@ export function ProjectEstimator() {
           <div className="mt-7 space-y-2.5 border-t border-[#E8EAF0]/10 pt-5">
             <Link
               href={contactHref}
+              onClick={() => trackEvent("scope_builder_completed", { tool: "services_scope_builder" })}
               className="sheen flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#555BFF] px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_24px_rgba(85,91,255,0.4)] transition-all hover:-translate-y-0.5 hover:bg-[#6469ff]"
             >
               <span>Send Scope to Contact Form</span>
@@ -244,6 +247,7 @@ export function ProjectEstimator() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_clicked", { source: "services_scope_builder" })}
               className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#E8EAF0]/18 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-[#E8EAF0] transition-colors hover:border-[#65D9E8]/50 hover:bg-white/[0.08]"
             >
               <span>Discuss on WhatsApp</span>

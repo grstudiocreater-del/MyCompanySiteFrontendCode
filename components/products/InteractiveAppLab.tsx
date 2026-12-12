@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type TabId = "kidlearn" | "lumora" | "talkbridge";
@@ -83,6 +84,7 @@ export function InteractiveAppLab() {
 
   function handleAnswer(option: string) {
     if (selectedOpt) return;
+    trackEvent("product_demo_used", { app: "kidlearn" }, { onceKey: "demo_kidlearn" });
     setSelectedOpt(option);
     if (option === currentQuestion.answer) setXp((prev) => prev + 25);
   }

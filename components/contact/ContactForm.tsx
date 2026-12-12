@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { trackEvent } from "@/lib/analytics";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import {
@@ -83,6 +84,7 @@ export function ContactForm() {
         | null;
 
       if (response.ok && result?.ok) {
+        trackEvent("contact_form_submitted");
         formRef.current?.reset();
         setStatus("success");
         return;

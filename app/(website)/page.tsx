@@ -3,6 +3,7 @@ import { QuickCallbackForm } from "@/components/contact/QuickCallbackForm";
 import { InteractiveAppLab } from "@/components/products/InteractiveAppLab";
 import { BeyondHero } from "@/components/sections/home/BeyondHero";
 import { ClientCollaborations } from "@/components/sections/home/ClientCollaborations";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ClosingCta } from "@/components/sections/home/ClosingCta";
 import { DigitalWorlds } from "@/components/sections/home/DigitalWorlds";
 import { EngineeringProcess } from "@/components/sections/home/EngineeringProcess";
@@ -80,6 +81,7 @@ export default function HomePage() {
         </section>
         <WhatWeEngineer />
         <ClientCollaborations />
+        <TestimonialsSection />
         <EngineeringProcess />
         <section aria-label="Book a discovery call" className="border-t border-[#E8EAF0]/10 bg-[#080A0F] py-16 sm:py-20">
           <Container>

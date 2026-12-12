@@ -11,6 +11,12 @@ export type ClientProject = {
   portfolioUrl: string;
   statusText: string;
   ownership: "employee-client-work";
+  problemStatement?: string;
+  clientRequirements?: string[];
+  engineeringApproach?: string[];
+  solutionArchitecture?: string;
+  challenges?: string[];
+  verifiedOutcomes?: string[];
 };
 
 /**
@@ -41,6 +47,24 @@ export const clientProjects: ClientProject[] = [
     portfolioUrl: "https://rajput-govind-porfolio-dark.vercel.app/",
     statusText: "In Development / Client Production",
     ownership: "employee-client-work",
+    problemStatement:
+      "Motorists experiencing roadside breakdowns needed immediate, reliable dispatch of nearby technicians with live arrival visibility.",
+    clientRequirements: [
+      "Dual mobile experience for motorists and field technicians across iOS and Android",
+      "Real-time job dispatch and live GPS route tracking",
+      "Resilient state recovery during intermittent mobile connectivity",
+    ],
+    engineeringApproach: [
+      "Built bidirectional WebSocket event pipelines with Socket.IO for instant dispatch updates",
+      "Integrated Google Maps live telemetry with smooth vehicle marker routing",
+      "Implemented Redux Toolkit state persistence for offline recovery",
+    ],
+    solutionArchitecture:
+      "React Native + TypeScript cross-platform clients communicating over Socket.IO real-time channels with Google Maps location services.",
+    challenges: [
+      "Maintaining accurate background location updates without excessive battery drain",
+      "Synchronizing dispatch state reliably across unstable cellular networks",
+    ],
   },
   {
     slug: "japan-like-a-local",
@@ -61,6 +85,24 @@ export const clientProjects: ClientProject[] = [
     portfolioUrl: "https://rajput-govind-porfolio-dark.vercel.app/",
     statusText: "Client Production",
     ownership: "employee-client-work",
+    problemStatement:
+      "Travelers exploring Japan needed curated local itineraries and geospatial discovery that work reliably even with limited mobile data.",
+    clientRequirements: [
+      "Native Android UI following Material 3 design standards",
+      "Interactive map discovery and curated day-by-day itineraries",
+      "Subscription monetization via Google Play Billing",
+    ],
+    engineeringApproach: [
+      "Engineered declarative screens in 100% Jetpack Compose with Material 3",
+      "Structured dependency injection with Hilt and Kotlin Coroutines",
+      "Implemented offline-first geospatial caching and Google Play Billing v6",
+    ],
+    solutionArchitecture:
+      "Native Kotlin Android application using Jetpack Compose, Hilt DI, offline geospatial storage, Google Maps SDK, and Play Billing v6.",
+    challenges: [
+      "Caching hundreds of curated geospatial spots for smooth offline map browsing",
+      "Handling subscription entitlement state cleanly across app restarts",
+    ],
   },
   {
     slug: "buyngo",
@@ -81,6 +123,24 @@ export const clientProjects: ClientProject[] = [
     portfolioUrl: "https://rajput-govind-porfolio-dark.vercel.app/",
     statusText: "Client Production",
     ownership: "employee-client-work",
+    problemStatement:
+      "Moving bulky, oversized goods requires specialized freight dimension matching, dynamic pricing, and live courier tracking.",
+    clientRequirements: [
+      "Separate customer and courier driver flows on iOS and Android",
+      "Dynamic pricing based on freight dimensions and route distance",
+      "Live order tracking and push notifications",
+    ],
+    engineeringApproach: [
+      "Built real-time driver assignment and route tracking using Socket.IO and Google Maps",
+      "Implemented dynamic cost calculation tied to freight dimensions and distance",
+      "Optimized list rendering and map interactions for smooth cross-platform FPS",
+    ],
+    solutionArchitecture:
+      "React Native mobile apps backed by Node.js REST APIs, Socket.IO real-time dispatch, and Google Maps routing.",
+    challenges: [
+      "Coordinating live driver-to-customer state transitions during active deliveries",
+      "Keeping map animations responsive alongside real-time socket updates",
+    ],
   },
   {
     slug: "byafrik",
@@ -101,8 +161,29 @@ export const clientProjects: ClientProject[] = [
     portfolioUrl: "https://rajput-govind-porfolio-dark.vercel.app/",
     statusText: "In Development / Client Production",
     ownership: "employee-client-work",
+    problemStatement:
+      "Residents and travelers needed a reliable, low-bandwidth way to discover vetted local businesses, artisans, and services across African cities.",
+    clientRequirements: [
+      "Interactive map discovery with clustered pins and distance sorting",
+      "Detailed merchant profiles with galleries, menus, and hours",
+      "Community reviews, ratings, and resilient low-bandwidth caching",
+    ],
+    engineeringApproach: [
+      "Implemented clustered map pins and instant distance-based filtering",
+      "Built merchant profile screens and community review indexing",
+      "Added low-bandwidth data caching for variable mobile network conditions",
+    ],
+    solutionArchitecture:
+      "Native Android (Kotlin) client consuming RESTful APIs with Google Maps clustering and local response caching.",
+    challenges: [
+      "Delivering fast map and image browsing on constrained mobile connections",
+    ],
   },
 ];
+
+export function getClientProject(slug: string) {
+  return clientProjects.find((project) => project.slug === slug);
+}
 
 /** Additional notable apps engineered during professional employment */
 export const additionalEngineeringProjects = [

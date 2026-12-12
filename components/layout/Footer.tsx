@@ -59,8 +59,78 @@ export function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/project-assistant" className={linkClass}>
+                AI Requirement Assistant
+              </Link>
+            </li>
+            <li>
+              <Link href="/lab" className={linkClass}>
+                Engineering Lab
+              </Link>
+            </li>
+            <li>
+              <Link href="/architecture" className={linkClass}>
+                Architecture Explorer
+              </Link>
+            </li>
+            <li>
+              <Link href="/open-source" className={linkClass}>
+                Open Source
+              </Link>
+            </li>
+            <li>
+              <Link href="/api-playground" className={linkClass}>
+                API Playground
+              </Link>
+            </li>
+            <li>
+              <Link href="/onboarding" className={linkClass}>
+                Client Onboarding
+              </Link>
+            </li>
+            <li>
+              <Link href="/careers" className={linkClass}>
+                Careers
+              </Link>
+            </li>
+            <li>
+              <Link href="/referral" className={linkClass}>
+                Referral Program
+              </Link>
+            </li>
+            <li>
+              <Link href="/trust" className={linkClass}>
+                Trust Center
+              </Link>
+            </li>
+            <li>
               <Link href="/updates" className={linkClass}>
                 Updates
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights" className={linkClass}>
+                Insights
+              </Link>
+            </li>
+            <li>
+              <Link href="/project-estimator" className={linkClass}>
+                Budget Estimator
+              </Link>
+            </li>
+            <li>
+              <Link href="/feedback" className={linkClass}>
+                Feedback &amp; Roadmap
+              </Link>
+            </li>
+            <li>
+              <Link href="/status" className={linkClass}>
+                System Status
+              </Link>
+            </li>
+            <li>
+              <Link href="/client-portal" className={linkClass}>
+                Client Portal
               </Link>
             </li>
           </FooterColumn>

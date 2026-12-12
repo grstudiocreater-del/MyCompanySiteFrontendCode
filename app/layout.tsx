@@ -77,12 +77,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-[#09090b] text-[#f4f4f5]">
         {children}
-        <Script
-          type="module"
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "1a57377e406e4c9184d1ab74a7b8ca0e"}'
-          strategy="afterInteractive"
-        />
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "1a57377e406e4c9184d1ab74a7b8ca0e"}'
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

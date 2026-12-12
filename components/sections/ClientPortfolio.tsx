@@ -162,6 +162,13 @@ export function ClientPortfolio() {
                   </span>
                   <div className="flex flex-wrap items-center gap-4">
                     <Link
+                      href={`/portfolio/${project.slug}`}
+                      className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-white transition-colors hover:text-[#65D9E8]"
+                    >
+                      <span>Case Study</span>
+                      <Icon name="arrow-right" size={14} />
+                    </Link>
+                    <Link
                       href={`/contact?subject=${encodeURIComponent(`Similar Build Inquiry (${project.title})`)}&message=${encodeURIComponent(`Hi GR Studio Creator,\n\nI saw "${project.title}" (${project.subtitle}) in your portfolio and would like to build something similar using ${project.stack.slice(0, 3).join(", ")}.\n\nProject details:`)}`}
                       className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-[#65D9E8] transition-colors hover:text-white"
                     >

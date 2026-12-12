@@ -22,7 +22,20 @@ const staticPages: PaletteItem[] = [
   { id: "page-products", group: "Pages", title: "Products", subtitle: "All Google Play apps & closed-testing tracks", href: "/products", keywords: "apps play store" },
   { id: "page-portfolio", group: "Pages", title: "Portfolio", subtitle: "Studio IP & client engineering work", href: "/portfolio", keywords: "projects work" },
   { id: "page-services", group: "Pages", title: "Services", subtitle: "Mobile, web, backend & UI engineering", href: "/services", keywords: "hire build" },
-  { id: "page-estimator", group: "Pages", title: "Project Scope Builder", subtitle: "Estimate platform, stack & timeline", href: "/services#estimator", keywords: "estimate quote scope price" },
+  { id: "page-estimator", group: "Pages", title: "Project Scope & Quote Planner", subtitle: "Configure scope, timeline & request quote", href: "/project-estimator", keywords: "estimate quote budget scope" },
+  { id: "page-assistant", group: "Pages", title: "AI Project Assistant", subtitle: "Convert ideas into structured requirements", href: "/project-assistant", keywords: "ai assistant requirements" },
+  { id: "page-lab", group: "Pages", title: "Engineering Lab", subtitle: "Experiments, code patterns & live demos", href: "/lab", keywords: "lab experiments prototypes" },
+  { id: "page-oss", group: "Pages", title: "Open Source", subtitle: "Public GitHub repositories", href: "/open-source", keywords: "github open source repos" },
+  { id: "page-arch", group: "Pages", title: "Architecture Explorer", subtitle: "Interactive system design diagrams", href: "/architecture", keywords: "architecture diagram microservices" },
+  { id: "page-playground", group: "Pages", title: "API Playground", subtitle: "Test sandboxed demo API endpoints", href: "/api-playground", keywords: "api playground rest json" },
+  { id: "page-onboarding", group: "Pages", title: "Client Onboarding", subtitle: "8-step project kickoff wizard", href: "/onboarding", keywords: "onboarding kickoff wizard" },
+  { id: "page-careers", group: "Pages", title: "Careers & Collaboration", subtitle: "Roles, internships & freelance", href: "/careers", keywords: "careers jobs intern freelance" },
+  { id: "page-referral", group: "Pages", title: "Referral Program", subtitle: "Refer a client project", href: "/referral", keywords: "referral partner" },
+  { id: "page-trust", group: "Pages", title: "Security & Trust Center", subtitle: "Security practices & disclosure", href: "/trust", keywords: "security trust privacy disclosure" },
+  { id: "page-feedback", group: "Pages", title: "Feedback & Roadmap", subtitle: "Suggest features & track app roadmaps", href: "/feedback", keywords: "feedback roadmap vote bug" },
+  { id: "page-insights", group: "Pages", title: "Engineering Insights", subtitle: "Architecture & technical notes", href: "/insights", keywords: "blog articles engineering" },
+  { id: "page-status", group: "Pages", title: "System Status", subtitle: "Live runtime & delivery health", href: "/status", keywords: "status health uptime" },
+  { id: "page-portal", group: "Pages", title: "Client Portal", subtitle: "Private client project workspace", href: "/client-portal", keywords: "client portal login" },
   { id: "page-updates", group: "Pages", title: "Updates & Changelog", subtitle: "Release notes for GR Studio apps", href: "/updates", keywords: "changelog releases versions" },
   { id: "page-support", group: "Pages", title: "Support & Bug Report", subtitle: "FAQs, troubleshooting & support tickets", href: "/support", keywords: "help bug ticket faq" },
   { id: "page-about", group: "Pages", title: "About", subtitle: "Govind Rajput & GR Studio Creator", href: "/about", keywords: "founder company" },
@@ -52,7 +65,7 @@ const allItems: PaletteItem[] = [
     group: "Client Work" as const,
     title: c.title,
     subtitle: `${c.subtitle} (${c.platforms.join(", ")})`,
-    href: "/portfolio#portfolio",
+    href: `/portfolio/${c.slug}`,
     keywords: `${c.stack.join(" ")} ${c.role}`,
   })),
 ];
@@ -79,17 +92,29 @@ export function CommandPalette() {
   }, [query]);
 
   useEffect(() => {
+    function openPalette() {
+      setQuery("");
+      setActiveIndex(0);
+      setOpen(true);
+    }
+
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((prev) => !prev);
+        setOpen((prev) => {
+          if (!prev) {
+            setQuery("");
+            setActiveIndex(0);
+          }
+          return !prev;
+        });
       } else if (event.key === "Escape") {
         setOpen(false);
       }
     }
 
     function onOpenEvent() {
-      setOpen(true);
+      openPalette();
     }
 
     window.addEventListener("keydown", onKeyDown);
@@ -102,8 +127,6 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (open) {
-      setQuery("");
-      setActiveIndex(0);
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [open]);

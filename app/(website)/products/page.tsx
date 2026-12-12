@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { InteractiveAppLab } from "@/components/products/InteractiveAppLab";
+import { ProductComparison } from "@/components/products/ProductComparison";
 import { ProductsShowcase } from "@/components/products/ProductsShowcase";
 import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
 import { Container } from "@/components/ui/Container";
@@ -51,7 +52,8 @@ export default function ProductsPage() {
       <ProductsShowcase products={products} categories={categories} />
 
       <section aria-label="Interactive App Lab" className="border-t border-[#E8EAF0]/10 bg-[#0B0E15] py-16 sm:py-20">
-        <Container>
+        <Container className="space-y-16">
+          <ProductComparison />
           <InteractiveAppLab />
         </Container>
       </section>

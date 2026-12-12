@@ -4,6 +4,8 @@ export const mainNav: NavItem[] = [
   { label: "Products", href: "/products" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Services", href: "/services" },
+  { label: "Estimator", href: "/project-estimator" },
+  { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
   { label: "Support", href: "/support" },
   { label: "Contact", href: "/contact" },

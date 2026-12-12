@@ -40,4 +40,6 @@ export type Product = {
   status?: "production" | "closed-testing" | "in-review";
   /** Google Play Store Android Package ID (e.g. com.grstudios.chargepulse). */
   packageId?: string;
+  /** Technologies and frameworks used to build the product. */
+  techStack?: string[];
 };

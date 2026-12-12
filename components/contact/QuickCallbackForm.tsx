@@ -2,26 +2,49 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { trackEvent } from "@/lib/analytics";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { normalizeContact, validateContact, type ContactErrors } from "@/lib/validation";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const timeSlots = ["Morning (9 AM - 12 PM IST)", "Afternoon (12 PM - 5 PM IST)", "Evening (5 PM - 9 PM IST)", "Flexible"] as const;
+const projectTypes = [
+  "Mobile Application",
+  "Web Application",
+  "Backend / APIs",
+  "Full-Stack Platform",
+  "AI Integration",
+  "Maintenance & Support",
+] as const;
+
+const timeSlots = [
+  "10:00 AM - 12:00 PM IST",
+  "2:00 PM - 5:00 PM IST",
+  "6:00 PM - 9:00 PM IST",
+  "Flexible",
+] as const;
 
 const inputClass =
   "w-full rounded-2xl border border-[#E8EAF0]/12 bg-[#080A0F]/85 px-4 py-3 text-[15px] text-[#E8EAF0] placeholder:text-[#E8EAF0]/35 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#555BFF] focus:bg-[#080A0F] focus:outline-none focus:ring-4 focus:ring-[#555BFF]/20";
 
 /**
- * Compact lead-capture form for requesting a free 15-minute discovery call or callback.
+ * Discovery call booking & callback request form.
+ * Uses Calendly / Google Calendar booking URL when configured, with Resend email confirmation via /api/contact.
  */
 export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
   const formRef = useRef<HTMLFormElement>(null);
+  const [projectType, setProjectType] = useState<string>(projectTypes[0]);
   const [slot, setSlot] = useState<string>(timeSlots[3]);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [feedback, setFeedback] = useState("");
+  const [bookedSummary, setBookedSummary] = useState<{ date: string; slot: string; projectType: string } | null>(null);
+
+  const calendarUrl =
+    process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() ||
+    process.env.NEXT_PUBLIC_GCAL_BOOKING_URL?.trim() ||
+    "";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,19 +53,24 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
+    const company = String(formData.get("company") ?? "").trim();
+    const preferredDate = String(formData.get("preferredDate") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
     const goal = String(formData.get("goal") ?? "").trim();
 
     const payload = normalizeContact({
       name,
       email,
-      subject: `Discovery Call Request (${source})`,
+      subject: `Discovery Call Booking: ${projectType} (${source})`,
       message: [
         `Source Page: ${source}`,
-        `Preferred Time: ${slot}`,
+        `Project Type: ${projectType}`,
+        company ? `Company: ${company}` : "Company: Not provided",
+        preferredDate ? `Preferred Date: ${preferredDate}` : "Preferred Date: Flexible",
+        `Preferred Time Slot: ${slot}`,
         phone ? `WhatsApp / Phone: ${phone}` : "WhatsApp / Phone: Not provided",
         "",
-        goal ? `Project Goal: ${goal}` : "Requesting a free 15-minute discovery call.",
+        goal ? `Project Description:\n${goal}` : "Requesting a 15-minute discovery call.",
       ].join("\n"),
     });
 
@@ -69,6 +97,13 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
         | null;
 
       if (response.ok && result?.ok) {
+        trackEvent("discovery_call_booked", { source, projectType });
+        trackEvent("callback_requested", { source });
+        setBookedSummary({
+          date: preferredDate || "Flexible",
+          slot,
+          projectType,
+        });
         formRef.current?.reset();
         setStatus("success");
         return;
@@ -76,7 +111,7 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
 
       if (response.status === 503) {
         window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.message)}`;
-        setFeedback(`Your email app should open with a callback request addressed to ${brand.email}.`);
+        setFeedback(`Your email app should open with a booking request addressed to ${brand.email}.`);
         setStatus("error");
         return;
       }
@@ -101,20 +136,33 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
             <Icon name="check" size={20} strokeWidth={2.4} />
           </span>
           <div>
-            <p className="font-mono text-[11px] tracking-[0.16em] text-[#65D9E8] uppercase">Callback Scheduled</p>
+            <p className="font-mono text-[11px] tracking-[0.16em] text-[#65D9E8] uppercase">Discovery Call Requested</p>
             <h3 className="mt-1 font-display text-2xl font-bold text-[#E8EAF0]">
-              We&apos;ll reach out shortly
+              Booking request confirmed
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#E8EAF0]/75">
-              Govind Rajput will follow up on your email or WhatsApp for your preferred time window ({slot}).
+              Our engineering team received your request for <strong className="text-white">{bookedSummary?.projectType}</strong> ({bookedSummary?.date} · {bookedSummary?.slot}) and will confirm via email.
             </p>
-            <button
-              type="button"
-              onClick={() => setStatus("idle")}
-              className="mt-4 inline-flex min-h-9 items-center rounded-full border border-[#E8EAF0]/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs text-[#E8EAF0]/80 transition-colors hover:border-[#65D9E8]/50 hover:text-white"
-            >
-              Send another request
-            </button>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {calendarUrl && (
+                <a
+                  href={calendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#555BFF] px-4 py-1.5 font-mono text-xs text-white hover:bg-[#6469ff]"
+                >
+                  <span>Pick Exact Calendar Slot</span>
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="inline-flex min-h-9 items-center rounded-full border border-[#E8EAF0]/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs text-[#E8EAF0]/80 transition-colors hover:border-[#65D9E8]/50 hover:text-white"
+              >
+                Book another call
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -131,16 +179,55 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8EAF0]/10 pb-5">
         <div>
           <p className="font-mono text-[11px] tracking-[0.16em] text-[#65D9E8] uppercase">
-            Free 15-Min Discovery Call
+            Discovery Call Scheduling
           </p>
           <h3 className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#E8EAF0]">
-            Request a Callback
+            Book a Free 15-Min Engineering Call
           </h3>
         </div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
-          <span className="size-1.5 rounded-full bg-emerald-400" />
-          Founder Direct
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          {calendarUrl && (
+            <a
+              href={calendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#65D9E8]/40 bg-[#65D9E8]/10 px-3 py-1 font-mono text-[11px] text-[#65D9E8] hover:bg-[#65D9E8]/20"
+            >
+              <span>Calendar Link</span>
+              <Icon name="arrow-up-right" size={12} />
+            </a>
+          )}
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
+            <span className="size-1.5 rounded-full bg-emerald-400" />
+            Team Direct
+          </span>
+        </div>
+      </div>
+
+      {/* Project Type Pills */}
+      <div className="mt-5">
+        <p className="font-mono text-[11px] tracking-wider text-[#E8EAF0]/75 uppercase">Project Type</p>
+        <div role="group" aria-label="Select project type" className="mt-2.5 flex flex-wrap gap-2">
+          {projectTypes.map((type) => {
+            const active = projectType === type;
+            return (
+              <button
+                key={type}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setProjectType(type)}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors",
+                  active
+                    ? "border-[#555BFF] bg-[#555BFF]/20 text-white"
+                    : "border-[#E8EAF0]/12 bg-[#080A0F]/60 text-[#E8EAF0]/65 hover:text-white",
+                )}
+              >
+                {type}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -179,6 +266,34 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
         </div>
 
         <div>
+          <label htmlFor={`cb-company-${source}`} className="block font-mono text-[11px] tracking-wider text-[#E8EAF0]/75 uppercase">
+            Company <span className="text-[#E8EAF0]/40">(Optional)</span>
+          </label>
+          <input
+            id={`cb-company-${source}`}
+            name="company"
+            type="text"
+            autoComplete="organization"
+            placeholder="Company / Startup"
+            className={cn(inputClass, "mt-2")}
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`cb-date-${source}`} className="block font-mono text-[11px] tracking-wider text-[#E8EAF0]/75 uppercase">
+            Preferred Date
+          </label>
+          <input
+            id={`cb-date-${source}`}
+            name="preferredDate"
+            type="date"
+            className={cn(inputClass, "mt-2")}
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
+        <div>
           <label htmlFor={`cb-phone-${source}`} className="block font-mono text-[11px] tracking-wider text-[#E8EAF0]/75 uppercase">
             WhatsApp / Phone <span className="text-[#E8EAF0]/40">(Optional)</span>
           </label>
@@ -194,13 +309,13 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
 
         <div>
           <label htmlFor={`cb-goal-${source}`} className="block font-mono text-[11px] tracking-wider text-[#E8EAF0]/75 uppercase">
-            What are you building?
+            Project Description
           </label>
           <input
             id={`cb-goal-${source}`}
             name="goal"
             type="text"
-            placeholder="e.g. Android app, SaaS MVP..."
+            placeholder="Brief overview of what you want to build, timeline, or goals..."
             className={cn(inputClass, "mt-2")}
           />
         </div>
@@ -208,7 +323,7 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8EAF0]/10 pt-5">
         <div role="group" aria-label="Preferred callback time" className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 font-mono text-[11px] tracking-wider text-[#E8EAF0]/55 uppercase">Best Time:</span>
+          <span className="mr-1 font-mono text-[11px] tracking-wider text-[#E8EAF0]/55 uppercase">Time Slot:</span>
           {timeSlots.map((item) => {
             const active = slot === item;
             return (
@@ -235,7 +350,7 @@ export function QuickCallbackForm({ source = "Website" }: { source?: string }) {
           disabled={status === "loading"}
           className="sheen inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#555BFF] px-6 py-2.5 text-sm font-medium text-white shadow-[0_0_24px_rgba(85,91,255,0.4)] transition-all hover:-translate-y-0.5 hover:bg-[#6469ff] disabled:opacity-60"
         >
-          <span>{status === "loading" ? "Sending..." : "Book Free Call"}</span>
+          <span>{status === "loading" ? "Booking..." : "Request Discovery Call"}</span>
           {status !== "loading" && <Icon name="arrow-right" size={16} />}
         </button>
       </div>

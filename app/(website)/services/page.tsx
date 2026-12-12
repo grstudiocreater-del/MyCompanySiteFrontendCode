@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { InnerClosingCta } from "@/components/sections/InnerClosingCta";
 import { Process } from "@/components/sections/Process";
 import { EngagementPackages } from "@/components/services/EngagementPackages";
+import { MaintenancePlans } from "@/components/services/MaintenancePlans";
 import { ProjectEstimator } from "@/components/services/ProjectEstimator";
 import { ServiceDiagram } from "@/components/services/ServiceDiagram";
 import { Button } from "@/components/ui/Button";
@@ -45,11 +46,11 @@ export default function ServicesPage() {
             Start a conversation
           </Button>
           <Button
-            href="#estimator"
+            href="/project-estimator"
             variant="secondary"
             className="border-[#E8EAF0]/20 bg-white/[0.04] text-[#E8EAF0] hover:border-[#65D9E8]/50 hover:bg-white/[0.09]"
           >
-            Scope Builder
+            Budget Estimator
           </Button>
           <div className="flex flex-wrap gap-1.5">
             {services.map((service) => (
@@ -174,6 +175,34 @@ export default function ServicesPage() {
           </Reveal>
           <Reveal className="mt-10">
             <ProjectEstimator />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* Maintenance & Support Plans */}
+      <section
+        id="maintenance"
+        aria-labelledby="maintenance-title"
+        className="scroll-mt-20 border-t border-[#E8EAF0]/10 bg-[#080A0F] py-20 sm:py-24"
+      >
+        <Container>
+          <Reveal className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#65D9E8] uppercase">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#555BFF]" />
+              Post-Launch Care
+            </p>
+            <h2
+              id="maintenance-title"
+              className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#E8EAF0] sm:text-4xl"
+            >
+              Maintenance &amp; Support Plans
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#E8EAF0]/70">
+              Configurable post-launch care tailored to your product&apos;s traffic, release cadence, and engineering needs.
+            </p>
+          </Reveal>
+          <Reveal className="mt-10">
+            <MaintenancePlans />
           </Reveal>
         </Container>
       </section>

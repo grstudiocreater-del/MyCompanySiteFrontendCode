@@ -3,6 +3,7 @@ import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { RevealObserver } from "@/components/layout/RevealObserver";
+import { RouteAnalytics } from "@/components/layout/RouteAnalytics";
 
 export default function WebsiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -21,6 +22,7 @@ export default function WebsiteLayout({ children }: LayoutProps<"/">) {
       <CommandPalette />
       <WhatsAppChatbot />
       <RevealObserver />
+      <RouteAnalytics />
     </>
   );
 }

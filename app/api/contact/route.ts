@@ -1,4 +1,6 @@
 import { brand } from "@/lib/brand";
+import { computeLeadScore } from "@/lib/crm";
+import { getD1Database } from "@/lib/db";
 import { normalizeContact, validateContact, type ContactInput } from "@/lib/validation";
 
 /*
@@ -100,6 +102,23 @@ export async function POST(request: Request) {
         503,
       );
     }
+    // Optional CRM persistence when Cloudflare D1 (`DB`) is bound.
+    try {
+      const db = await getD1Database();
+      if (db) {
+        const leadId = crypto.randomUUID();
+        const score = computeLeadScore({ subject: data.subject, message: data.message });
+        await db
+          .prepare(
+            "INSERT INTO leads (id, name, email, source, stage, score, summary) VALUES (?, ?, ?, ?, 'New Lead', ?, ?)",
+          )
+          .bind(leadId, data.name, data.email.toLowerCase(), "website_contact", score, `${data.subject}\n\n${data.message}`)
+          .run();
+      }
+    } catch (dbError) {
+      console.warn("[contact] Optional D1 lead persistence skipped:", dbError);
+    }
+
     return json({ ok: true }, 200);
   } catch (error) {
     console.error("[contact] Delivery failed:", error);

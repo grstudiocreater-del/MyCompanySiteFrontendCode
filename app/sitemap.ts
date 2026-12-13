@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/updates",
     "/project-estimator",
     "/project-assistant",
+    "/ai-ui-generator",
     "/lab",
     "/open-source",
     "/architecture",

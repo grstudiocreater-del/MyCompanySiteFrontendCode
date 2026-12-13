@@ -24,6 +24,7 @@ const staticPages: PaletteItem[] = [
   { id: "page-services", group: "Pages", title: "Services", subtitle: "Mobile, web, backend & UI engineering", href: "/services", keywords: "hire build" },
   { id: "page-estimator", group: "Pages", title: "Project Scope & Quote Planner", subtitle: "Configure scope, timeline & request quote", href: "/project-estimator", keywords: "estimate quote budget scope" },
   { id: "page-assistant", group: "Pages", title: "AI Project Assistant", subtitle: "Convert ideas into structured requirements", href: "/project-assistant", keywords: "ai assistant requirements" },
+  { id: "page-ui-gen", group: "Pages", title: "AI UI Generator", subtitle: "Generate interactive UI concepts from ideas", href: "/ai-ui-generator", keywords: "ai ui generator prototype design" },
   { id: "page-lab", group: "Pages", title: "Engineering Lab", subtitle: "Experiments, code patterns & live demos", href: "/lab", keywords: "lab experiments prototypes" },
   { id: "page-oss", group: "Pages", title: "Open Source", subtitle: "Public GitHub repositories", href: "/open-source", keywords: "github open source repos" },
   { id: "page-arch", group: "Pages", title: "Architecture Explorer", subtitle: "Interactive system design diagrams", href: "/architecture", keywords: "architecture diagram microservices" },

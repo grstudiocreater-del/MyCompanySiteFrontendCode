@@ -66,6 +66,7 @@ export function Footer() {
             <li><Link href="/api-playground" className={linkClass}>API Playground</Link></li>
             <li><Link href="/project-estimator" className={linkClass}>Scope &amp; Quote Planner</Link></li>
             <li><Link href="/project-assistant" className={linkClass}>AI Assistant</Link></li>
+            <li><Link href="/ai-ui-generator" className={linkClass}>AI UI Generator</Link></li>
             <li><Link href="/insights" className={linkClass}>Insights</Link></li>
           </FooterColumn>
 
